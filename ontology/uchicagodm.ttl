@@ -1,0 +1,204 @@
+@prefix lexvo:    <https://www.iso.org/standard/39534.html> .
+@prefix premis:   <https://id.loc.gov/ontologies/premis−3−0−0.html> .
+@prefix sh:       <http://www.w3.org/ns/shacl#> .
+@prefix fn:       <http://www.w3.org/2005/xpath-functions> .
+@prefix skos:     <http://www.w3.org/2004/02/skos/core#> .
+@prefix owl:      <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix ore:      <http://www.openarchives.org/ore/terms/> .
+@prefix olac:     <http://www.language−archives.org/OLAC/metadata.html> .
+@prefix edm:      <http://www.europeana.eu/schemas/edm/> .
+@prefix gvo:      <http://vocab.getty.edu/ontology#> .
+@prefix erc:      <http://purl.org/kernel/elements/1.1/> .
+@prefix dcterms:  <http://purl.org/dc/terms/> .
+@prefix dc:       <http://purl.org/dc/elements/1.1/> .
+@prefix dcam:     <http://purl.org/dc/dcam/> .
+@prefix icu:      <http://lib.uchicago.edu/icu/> .
+@prefix dma:      <http://lib.uchicago.edu/dma/> .
+@prefix uchicago: <http://lib.uchicago.edu/> .
+@prefix rel:      <http://id.loc.gov/vocabulary/relators/> .
+@prefix bf:       <http://id.loc.gov/ontologies/bibframe/> .
+
+###########################################################
+# Classes
+###########################################################
+
+  dcterms:FileFormat a owl:Class .
+  dcterms:RightsStatement a owl:Class .
+  edm:Agent a owl:Class .
+  edm:ProvidedCHO a owl:Class .
+  edm:WebResource a owl:Class .
+  gvo:AdminPlaceConcept a owl:Class .
+  gvo:Subject a owl:Class .
+  <https://id.loc.gov/vocabulary/preservation/cryptographicHashFunctions/sha512> a owl:Class .
+  ore:Aggregation a owl:Class .
+  ore:Proxy a owl:Class .
+  ore:ResourceMap a owl:Class .
+
+###########################################################
+# Predicates
+###########################################################
+
+  bf:content a owl:AnnotationProperty .
+  bf:electronicLocator a owl:AnnotationProperty .
+  dc:description a owl:AnnotationProperty .
+  dc:identifier a owl:AnnotationProperty .
+
+dc:language a owl:AnnotationProperty ;
+  rdfs:label "Language" ;
+  skos:prefLabel "Language" ;
+  skos:definition "A language of the resource." ;
+  skos:scopeNote "Recommended practice is to use either a non-literal value representing a language from a controlled vocabulary such as ISO 639-2 or ISO 639-3, or a literal value consisting of an IETF Best Current Practice 47 [IETF-BCP47] language tag." ;
+  skos:editorialNote "A second property with the same name as this property has been declared in the dcterms: namespace. See the Introduction to the document DCMI Metadata Terms for an explanation." ;
+  .
+
+dc:rights a owl:AnnotationProperty ;
+  rdfs:label "Rights" ;
+  skos:definition "Information about rights held in and over the resource." ;
+  skos:scopeNote "Typically, rights information includes a statement about various property rights associated with the resource, including intellectual property rights." ;
+  skos:editorialNote "A second property with the same name as this property has been declared in the dcterms: namespace. See the Introduction to the document DCMI Metadata Terms for an explanation." ;
+  .
+
+  dc:title a owl:AnnotationProperty .
+  dc:type a owl:AnnotationProperty .
+  dcam:memberOf a owl:AnnotationProperty .
+  dcterms:accessRights a owl:AnnotationProperty .
+  dcterms:alternative a owl:AnnotationProperty .
+  dcterms:contributor a owl:AnnotationProperty .
+  dcterms:created a owl:AnnotationProperty .
+  dcterms:creator a owl:AnnotationProperty .
+  dcterms:date a owl:AnnotationProperty .
+  dcterms:description a owl:AnnotationProperty .
+  dcterms:format a owl:AnnotationProperty .
+
+dcterms:hasFormat a owl:ObjectProperty ;
+  rdfs:label "Has Format" ;
+  skos:prefLabel "has format" ;
+  skos:definition "A related resource that is substantially the same as the pre-existing described resource, but in another format." ;
+  skos:scopeNote "This property is intended to be used with non-literal values. This property is an inverse property of Is Format Of." ;
+  rdfs:subPropertyOf dc:relation , dcterms:relation ;
+  .
+
+  dcterms:hasPart a owl:AnnotationProperty .
+  dcterms:identifier a owl:AnnotationProperty .
+  dcterms:isFormatOf a owl:AnnotationProperty .
+  dcterms:isPartOf a owl:AnnotationProperty .
+  dcterms:issued a owl:AnnotationProperty .
+
+dcterms:language a owl:AnnotationProperty ;
+  rdfs:subPropertyOf dc:language ;
+  rdfs:label "Language" ;
+  skos:prefLabel "Language" ;
+  skos:definition "A language of the resource" ;
+  skos:scopeNote "Recommended practice is to use either a non-literal value representing a language from a controlled vocabulary such as ISO 639-2 or ISO 639-3, or a literal value consisting of an IETF Best Current Practice 47 [IETF-BCP47] language tag." ;
+  skos:editorialNote "Range includes dcterms:LinguisticSystem" ;
+  dcam:rangeIncludes dcterms:LinguisticSystem ;
+  .
+
+dcterms:medium a owl:AnnotationProperty ;
+  rdfs:label "Medium" ;
+  skos:prefLabel "medium" ;
+  skos:definition "The material or physical carrier of the resource." ;
+  dcam:rangeIncludes dcterms:PhysicalMedium ;
+  dcam:domainIncludes dcterms:PhysicalResource ;
+  rdfs:subPropertyOf dc:format , dcterms:format ;
+  .
+
+  dcterms:modified a owl:AnnotationProperty .
+  dcterms:publisher a owl:AnnotationProperty .
+
+dcterms:rights a owl:AnnotationProperty ;
+  rdfs:subPropertyOf dc:rights ;
+  rdfs:label "Rights" ;
+  skos:prefLabel "rights" ;
+  skos:definition "Information about rights held in and over the resource." ;
+  skos:scopeNote "Typically, rights information includes a statement about various property rights associated with the resource, including intellectual property rights. Recommended practice is to refer to a rights statement with a URI. If this is not possible or feasible, a literal value (name, label, or short text) may be provided." ;
+  skos:editorialNote "Range includes: dcterms:RightsStatement" ;
+  dcam:rangeIncludes dcterms:RightsStatement ;
+  rdfs:comment "We are using this to describe Campus, Public, Restricted. Perhaps these should be formalized into a vocabulary." ;
+  .
+    
+dcterms:spatial a owl:AnnotationProperty ; 
+  rdfs:label "Spatial Coverage" ;
+  skos:prefLabel "spatial" ;
+  skos:definition "Spatial characteristics of the resource." ;
+  skos:scopeNote "dcterms:spatial is used to record the place depicted in the CHO and other locations associated with it as opposed to edm:currentLocation which is used only to record the place where the CHO is currently held (e.g. a museum or gallery)." ;
+  rdfs:comment "I believe this means that it can be used for both of-ness and about-ness" ;
+  dcam:rangeIncludes dcterms:Location ;
+  rdfs:subPropertyOf dc:coverage, dcterms:coverage ;
+  .
+
+  dcterms:temporal a owl:AnnotationProperty .
+  dcterms:title a owl:AnnotationProperty .
+  dcterms:type a owl:AnnotationProperty .
+  dma:contentType a owl:AnnotationProperty .
+  edm:aggregatedCHO a owl:AnnotationProperty .
+  edm:dataProvider a owl:AnnotationProperty .
+  edm:isShownAt a owl:AnnotationProperty .
+  edm:isShownBy a owl:AnnotationProperty .
+  edm:object a owl:AnnotationProperty .
+  edm:provider a owl:AnnotationProperty .
+
+edm:rights a owl:ObjectProperty ;
+  rdfs:subPropertyOf dc:rights ;
+  rdfs:label "Europeana Rights" ;
+  rdfs:comment "Most of these definitions come from the pdf at https://pro.europeana.eu/files/Europeana_Professional/Share_your_data/Technical_requirements/EDM_Documentation//EDM_Definition_v5.2.8_102017.pdf" ;
+  skos:definition "Information about copyright of the digital object as specified by isShownBy and isShownAt" ,
+"""Information about copyright, usage and access rights of the digital
+objects in Europeana that represent the source cultural heritage object
+described in the data.
+Note: This property also exists in the ESE namespace
+""" ;
+  skos:prefLabel "Standardized Rights Statement" ;
+  skos:scopeNote "Mandatory for the ore:Aggregation, optional for edm:WebResource (Minimum: 0 or 1, Maximum: 1)" ;
+  skos:example "Among others, Europeana accepts licenses from the set defined by the Creative Commons initiative. For example, http://creativecommons.org/licenses/by-nd/4.0/" ;
+  skos:editorialNote "To support discovery by associated rights and access permissions this property will hold the URI of a rights statement. In the context of Europeana the value must come from the set defined at http://pro.europeana.eu/available-rights-statements" ;
+  .
+
+  edm:type a owl:AnnotationProperty .
+  erc:what a owl:AnnotationProperty .
+  erc:when a owl:AnnotationProperty .
+  erc:where a owl:AnnotationProperty .
+  erc:who a owl:AnnotationProperty .
+  fn:collection a owl:AnnotationProperty .
+  icu:contributor a owl:AnnotationProperty .
+  icu:creator a owl:AnnotationProperty .
+  icu:language a owl:AnnotationProperty .
+  icu:languageRole a owl:AnnotationProperty .
+  lexvo:iso639P3PCode a owl:AnnotationProperty .
+
+olac:discourseType a owl:AnnotationProperty ;
+  rdfs:label "olac:discourse-type"  ;
+  skos:prefLabel "Discourse Type" ;
+  skos:definition "Provides a controlled vocabulary for identifying approximately ten discourse types. It is used with Type to identify the genre of a language resource (particularly a primary text). It may also be used with Subject to identify a work as being about a particular genre." ;
+  rdfs:isDefinedBy <http://www.language-archives.org/OLAC/1.1/olac-discourse-type.xsd> ;
+  dcam:rangeIncludes dc:type, dc:subject ;
+  .
+
+olac:linguisticType a owl:AnnotationProperty ;
+  rdfs:label "olac:linguistic-type" ;
+  skos:prefLabel "Linguistic Data Type" ;
+  skos:definition "Provides a broad classification of the nature of the resource from a linguistic point of view (namely, as a lexicon, a primary text, or a language description)." ;
+  rdfs:isDefinedBy <http://www.language-archives.org/OLAC/1.1/olac-linguistic-type.xsd> ;
+  dcam:rangeIncludes dc:type ;
+  .
+
+  ore:describes a owl:AnnotationProperty .
+  ore:isDescribedBy a owl:AnnotationProperty .
+  ore:proxyFor a owl:AnnotationProperty .
+  ore:proxyIn a owl:AnnotationProperty .
+  premis:fixity a owl:AnnotationProperty .
+  premis:originalName a owl:AnnotationProperty .
+  premis:size a owl:AnnotationProperty .
+  rdf:value a owl:AnnotationProperty .
+  rdfs:comment a owl:AnnotationProperty .
+  rdfs:isDefinedBy a owl:AnnotationProperty .
+  rdfs:label a owl:AnnotationProperty .
+  rdfs:subClassOf a owl:AnnotationProperty .
+  rel:relator a owl:AnnotationProperty .
+  skos:altLabel a owl:AnnotationProperty .
+  uchicago:contributor a owl:AnnotationProperty .
+  uchicago:creator a owl:AnnotationProperty .
+  uchicago:language a owl:AnnotationProperty .
