@@ -1,0 +1,711 @@
+@prefix ark: <https://ark.lib.uchicago.edu/ark:61001/> .
+@prefix bf: <http://id.loc.gov/ontologies/bibframe/> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dma: <http://lib.uchicago.edu/dma/> .
+@prefix dcam: <http://purl.org/dc/dcam/> .
+@prefix edm: <http://www.europeana.eu/schemas/edm/> .
+@prefix erc: <http://purl.org/kernel/elements/1.1/> .
+@prefix fn: <http://www.w3.org/2005/xpath-functions> .
+@prefix icu: <http://lib.uchicago.edu/icu/> .
+@prefix lexvo: <https://www.iso.org/standard/39534.html> .
+@prefix olac: <http://www.language−archives.org/OLAC/metadata.html#> .
+@prefix ore: <http://www.openarchives.org/ore/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix premis: <https://id.loc.gov/ontologies/premis−3−0−0.html#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rel: <http://id.loc.gov/vocabulary/relators/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix uchicago: <http://lib.uchicago.edu/> .
+@prefix ucns: <http://lib.uchicago.edu/shapes/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix gvo: <http://vocab.getty.edu/ontology#> . 
+
+#############################################################
+#
+# Prefix Declarations
+#
+#############################################################
+
+ucns:
+  sh:declare
+    [
+      sh:namespace "http://purl.org/dc/elements/1.1/" ;
+      sh:prefix "dc" ;
+    ] ,
+    [
+      sh:namespace "http://purl.org/dc/terms/" ;
+      sh:prefix "dcterms" ;
+    ]
+    ;
+  .
+
+#############################################################
+#
+# Node Shapes
+#
+#############################################################
+
+ucns:AggregationShape
+  a sh:NodeShape ;
+  rdfs:label "Aggregation Shape" ;
+  sh:or (
+    ucns:_EdmIsShownAtProperty
+    ucns:_EdmIsShownByProperty
+  ) ;
+  sh:property
+    ucns:_AggregationTypeProperty ,
+    ucns:_DataProviderProperty ,
+    ucns:_EdmHasViewProperty ,
+    ucns:_EdmRightsProperty ,
+    ucns:_FnCollectionProperty ,
+    ucns:_OreIsDescribedByProperty ,
+    ucns:_ProviderProperty
+    ;
+  sh:targetClass ore:Aggregation ;
+  .
+
+ucns:EdmWebResourceShape
+  a sh:NodeShape ;
+  rdfs:label "Edm Web Resource Shape" ;
+  rdfs:comment "The edm:WebResource is constrained with the following properties." ;
+  sh:property
+    ucns:_ArkDctermsIdentifierProperty ,
+    ucns:_BfElectronicLocatorProperty ,
+    ucns:_DctermsFormatProperty ,
+    ucns:_EdmWebResourceTypeProperty ,
+    ucns:_PremisFixityProperty ,
+    ucns:_PremisOriginalNameProperty ,
+    ucns:_PremisSizeProperty
+    ;
+  sh:targetClass edm:WebResource ;
+  .
+
+ucns:OreProxyShape
+  a sh:NodeShape ;
+  rdfs:label "Ore Proxy Shape" ;
+  rdfs:comment "An ore:Proxy is used only if one is associating a file of original descriptive metadata with the aggregation." ;
+  sh:property
+    ucns:_DctermsFormatProperty ,
+    ucns:_OreProxyForProperty ,
+    ucns:_OreProxyInProperty ,
+    ucns:_OreProxyTypeProperty
+    ;
+  sh:targetClass ore:Proxy ;
+  .
+
+ucns:ProvidedCHOShape
+  a sh:NodeShape ;
+  rdfs:label "Provided CHO Shape" ;
+  sh:or
+    (
+      ucns:_DcSubjectProperty
+      ucns:_DctermsSpatialProperty
+      ucns:_DctermsTemporalProperty
+    ) ,
+    (
+      ucns:_DcTitleProperty
+      ucns:_DcDescriptionProperty
+    )
+    ;
+  sh:property
+    ucns:_DcTypeProperty ,
+    ucns:_ArkDctermsIdentifierProperty ,
+    ucns:_DcContributorProperty ,
+    ucns:_DcLanguageProperty ,
+    ucns:_DctermsDateProperty ,
+    ucns:_DctermsLanguageProperty ,
+    ucns:_DctermsTypeProperty ,
+    ucns:_EdmTypeProperty ,
+    ucns:_ErcWhatProperty ,
+    ucns:_ErcWhereProperty ,
+    ucns:_ErcWhoProperty
+    ;
+  sh:targetClass edm:ProvidedCHO ;
+  sh:xone (
+    ucns:_ErcWhenKnownProperty
+    ucns:_ErcWhenUnknownProperty
+  ) ;
+  .
+
+ucns:RdfsResourceShape
+  a sh:NodeShape ;
+  rdfs:label "Rdfs Resource Shape" ;
+  rdfs:comment "The Shape for the Rdfs Resource. This is a minimal shape." ;
+  sh:property
+    ucns:_DctermsFormatProperty ,
+    ucns:_RdfsResourceTypeProperty
+    ;
+  sh:targetClass rdfs:Resource ;
+  .
+
+ucns:ResourceMapShape
+  a sh:NodeShape ;
+  rdfs:label "Resource Map Shape" ;
+  sh:property
+    ucns:_CreatedProperty ,
+    ucns:_CreatorProperty ,
+    ucns:_ModifiedProperty ,
+    ucns:_OreDescribesProperty ,
+    ucns:_ResourceMapTypeProperty
+    ;
+  sh:targetClass ore:ResourceMap ;
+  .
+
+ucns:Sha512Shape
+  a sh:NodeShape ;
+  rdfs:label "Sha512 Shape" ;
+  rdfs:comment "The Shape Class for a premis fixity. We are using Sha512" ;
+  sh:property
+    ucns:_CryptographicHashFunctionTypeProperty ,
+    ucns:_Sha512RDFValueProperty
+    ;
+  sh:targetClass <https://id.loc.gov/vocabulary/preservation/cryptographicHashFunctions/sha512> ;
+  .
+
+#############################################################
+#
+# Property Shapes
+#
+#############################################################
+
+ucns:_AggregationTypeProperty
+  sh:hasValue ore:Aggregation ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:message "Every aggregation type needs one rdf type to the Aggregation class" ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:name "Aggregation Type" ;
+  sh:path rdf:type ;
+  .
+
+ucns:_ArkDctermsIdentifierProperty
+  sh:datatype xsd:string ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:message "All resources with an ARK identifier need to have a match need to have an identifier." ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:name "Identifier" ;
+  sh:path dcterms:identifier ;
+  sh:pattern "^https:\\/\\/n2t\\.net\\/ark:61001\\/[0-9a-zA-Z]{12}(\\/file(\\.(wav|tif)))?$" ;
+  .
+
+ucns:_BfElectronicLocatorProperty
+  sh:datatype xsd:string ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:message "All WebResource needs to have a URL." ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:name "Identifier" ;
+  sh:path bf:electronicLocator ;
+  .
+
+ucns:_CreatedProperty
+  sh:datatype xsd:dateTime ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:message "There should be only one created property with an xsd:dateTime datatype" ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:name "Created" ;
+  sh:path dcterms:created ;
+  sh:sparql [
+    a sh:SPARQLConstraint ;
+    sh:message "At least one of the dcterms:modified values should equal the dcterms:created value." ;
+    sh:prefixes <http://lib.uchicago.edu/shapes/> ;
+    sh:select """
+      SELECT $this $PATH ?dcCreated
+      WHERE {
+          $this
+            $PATH ?dcCreated ;
+        .
+        FILTER NOT EXISTS {
+          ?this dcterms:modified ?dcCreated .
+        }
+      }
+    """ ;
+  ] ;
+  .
+
+ucns:_CreatorProperty
+  sh:message "The creator for all of these items will either be a IRI or a string" ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:name "Creator" ;
+  sh:or (
+    [
+      sh:datatype xsd:string ;
+    ]
+    [
+      sh:class edm:Agent ;
+    ]
+  ) ;
+  sh:path dcterms:creator ;
+  .
+
+ucns:_CryptographicHashFunctionTypeProperty
+  sh:hasValue <https://id.loc.gov/vocabulary/preservation/cryptographicHashFunctions/sha512> ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:message "All Cryptographic Function Types only have the type for the Cryptographic Function Type" ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:name "Cryptographic Hash Functions Type" ;
+  sh:path rdf:type ;
+  .
+
+ucns:_DataProviderProperty
+  sh:datatype xsd:string ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:message "The data provider needs to be one thing." ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:name "data provider" ;
+  sh:path edm:dataProvider ;
+  .
+
+ucns:_DcContributorProperty
+  sh:message "Every resource should have a contributor." ;
+  sh:name "Contributor" ;
+  sh:or (
+    [
+      sh:datatype xsd:string ;
+    ]
+    [
+      sh:class edm:Agent ;
+    ]
+  ) ;
+  sh:path dc:contributor ;
+  .
+
+ucns:_DcDescriptionProperty
+  sh:datatype xsd:string ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:message "Either a title or a description is required, but both can appear." ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:name "Description" ;
+  sh:path dc:description ;
+  .
+
+ucns:_DcLanguageProperty
+  rdfs:comment "I have not included a SPARQL check to make sure that the language codes are part of the ISO 639 (It could be done), It could also have a constraint to enforce this on all TEXT objects." ;
+  sh:datatype xsd:string ;
+  sh:message "All TEXT objects should have a language code that conforms to ISO 639, and any object that has a strong language component should also have this code as well." ;
+  sh:name "Language" ;
+  sh:path dc:language ;
+  sh:pattern "^[a-z]{3}" ;
+  .
+
+ucns:_DcSubjectProperty
+  rdfs:comment "I have it defined as a IRI, it would be better to day it can be of a specific class of a controlled vocabulary, but the dublin core spec says that it isn't necessary to be a URI, just preferable." ;
+  sh:message "Multiple subjects can exist on an item, it is preferable that they be linked to a controlled vocabulary." ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:name "Subject" ;
+  sh:nodeKind sh:IRI ;
+  sh:path dc:subject ;
+  .
+
+ucns:_DcTitleProperty
+  sh:datatype xsd:string ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:message "dc:title is required." ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:name "Title" ;
+  sh:path dc:title ;
+  .
+
+ucns:_DcTypeProperty
+  #sh:class dcterms:DCMIType ;
+  rdfs:comment """The `dc:type` property does not belong to the class 
+`dcterms:DCMIType` in the RDF sense, rather, it has a `dcam` property 
+`memberOf` to show that it belongs to that class. I am not sure if I understand 
+why it was modeled this way, but that is why we are linking to a node shape, that 
+constrains it this way.
+  """ ;
+  sh:node [
+    rdf:type sh:NodeShape ;
+    sh:property [
+      sh:path dcam:memberOf ;
+      sh:hasValue dcterms:DCMIType ;
+    ] ;
+  ] ;
+  sh:message "All term types should belong to the DCM class" ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:name "Type" ;
+  sh:path dc:type ;
+  .
+
+ucns:_DctermsDateProperty
+  rdfs:comment
+    """# Covers the following EDTF Examples:
+1985-04-12T23:20:30
+1985-04-12
+1985-04
+1985
+1985-04-12T23:20:30Z
+1985-04-12T23:20:30-04
+1985-04-12T23:20:30-04:30
+1985-04-12T23:20:30+04:30
+1964/2008
+2004-02-01/2005-02-08
+1984?
+2004-06~
+2004-06-11%
+1985-04-XX
+1985-XX-XX
+1985-04-12/..
+1985/..
+../1985-04-12
+1985-04-12/
+/1985-04-12
+-1985
+156X-12-25
+1XXX-12-XX
+2004-06-~01/2004-06-~20
+2004-06-XX/2004-07-03
+
+
+Should not match:
+  03-04-2023
+
+Does Not Cover the following examples:
+The sets
+  [1667,1668,1670..1672]
+  {1667,1668,1670..1672}
+The Year Notation
+  Y3388E2S3
+  Y171010000S3
+  """ ,
+    """# Explanation of the Regex
+^ # The line must start with the regex
+  (
+    (\\.{2})?(\\/)?(\\-)? # the beginning can be an unspecified start ../
+    (\\?|~|%)? # uncertain or approximate years
+    ([0-9X]{4}) # Years can be at least one digit, but can have four X
+    (\\?|~|%)? # uncertain or approximate years
+    (
+      (-(\\?|~|%)?([0-9]{2}|[0-9X]{2})(\\?|~|%)?) # match the month Element
+      (-((\\?|~|%)?)([0-9]{2}|[0-9X]{2})(\\?|~|%)?)? # match the Day Element
+      (T[0-9]{2}(:[0-9]{2}(:[0-9]{2}(Z|((-|\\+)[0-9]{2}(:[0-9]{2})?))?)?)?) Match the time element with an optional offset
+    ?)
+  ?(\\?|~|%)? # the entire date is uncertain or approximate
+  (\\/)?(\\.{2})?  # the date as an unspecified end
+  )+ #There can be more than one date
+  $ # The element must be the entire field
+  """ ,
+    "Covers most of the EDTF Spec, does not cover Sets or the Letter prefixed calendar years"
+    ;
+  sh:datatype xsd:string ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:message "Should have a dcterms date that conforms to either ISO 8601 or EDTF" ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:name "Dcterms Date" ;
+  sh:path dcterms:date ;
+  sh:pattern "^((\\.{2})?(\\/)?(\\-)?(\\?|~|%)?([0-9X]{4})(\\?|~|%)?((-(\\?|~|%)?([0-9]{2}|[0-9X]{2})(\\?|~|%)?)(-((\\?|~|%)?)([0-9]{2}|[0-9X]{2})(\\?|~|%)?)?(T[0-9]{2}(:[0-9]{2}(:[0-9]{2}(Z|((-|\\+)[0-9]{2}(:[0-9]{2})?))?)?)?)?)?(\\?|~|%)?(\\/)?(\\.{2})?)+$" ;
+  .
+
+ucns:_DctermsFormatProperty
+  sh:class dcterms:FileFormat ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:message "When required, a `dcterms:format` is from the class dcterms:FileFormat" ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:name "Dcterms Format Property" ;
+  sh:path dcterms:format ;
+  .
+
+ucns:_DctermsLanguageProperty
+  sh:datatype xsd:string ;
+  sh:equals dc:language ;
+  sh:message "The dcterms:language needs to be the same as the dc:language" ;
+  sh:name "Dcterms Language" ;
+  sh:path dcterms:language ;
+  .
+
+ucns:_DctermsSpatialProperty
+  # sh:datatype xsd:string ;
+  sh:message "The spatial property should have TGN identifier." ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:name "Spatial" ;
+  sh:path dcterms:spatial ;
+  sh:or (
+    [ sh:class gvo:PhysAdminPlaceConcept ]
+    [ sh:class gvo:PhysPlaceConcept ]
+    [ sh:class gvo:AdminPlaceConcept ]
+    [ sh:hasValue "(:unav)" ]
+    [ sh:hasValue "(:unkn)" ]
+  )
+  .
+
+ucns:_DctermsTemporalProperty
+  rdfs:comment "Shouldn't these be typed as xsd:date or xsd:dateTime? or xsd:range?" ;
+  sh:datatype xsd:string ;
+  sh:message "All temporal terms should conform to the ISO-8601." ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:name "Temporal" ;
+  sh:path dcterms:temporal ;
+  sh:pattern "^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?(/[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?)?(%|~|\\?)?$" ;
+  .
+
+ucns:_DctermsTypeProperty
+  rdfs:comment """
+We can add a sparql constraint to a Property Shape by
+  using the magic variable `$PATH`, this will interject the
+  `sh:path` into the query.
+
+  We are searching for `dcterms:type` that doesn't have a corresponding `dc:type`
+
+  """ ;
+  sh:message "The dcterms:type needs to be the same as the dc:type" ;
+  sh:name "Dcterms Type" ;
+  sh:path dcterms:type ;
+  sh:minCount 1 ;
+  sh:sparql [
+    a sh:SPARQLConstraint ;
+    sh:message "Values of dcterms:Types match  the dc:type" ;
+    sh:prefixes <http://lib.uchicago.edu/shapes/> ;
+    sh:select """
+      SELECT $this (dc:type AS ?path) ?dcValue
+      WHERE {
+          $this
+            $PATH ?termsValue ;
+        .
+        FILTER NOT EXISTS {
+          ?this dc:type ?termsValue .
+        }
+      }
+    """ ;
+  ] ;
+  .
+
+ucns:_EdmHasViewProperty
+  sh:class edm:WebResource ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:message "Provides a link to the Web Resource for the item. Must be linked to a web resource." ;
+  sh:name "Has View" ;
+  sh:path edm:hasView ;
+  .
+
+ucns:_EdmIsShownAtProperty
+  sh:maxCount "1"^^xsd:integer ;
+  sh:message "Either the isShownAt is the url for the web view of the object. There must be one and only one is shown at (or a is shown by). Is that too restrictive?" ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:name "is shown at" ;
+  sh:nodeKind sh:IRI ;
+  sh:path edm:isShownAt ;
+  .
+
+ucns:_EdmIsShownByProperty
+  sh:maxCount "1"^^xsd:integer ;
+  sh:message "Either the isShownAt is the url for the web view of the object. There must be one and only one is shown by (or is shown at). Is that too restrictive?" ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:name "is shown by" ;
+  sh:nodeKind sh:IRI ;
+  sh:path edm:isShownBy ;
+  .
+
+ucns:_EdmRightsProperty
+  sh:class dcterms:RightsStatement ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:message "The rights that govern access to this resource." ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:name "Rights" ;
+  sh:path edm:rights ;
+  .
+
+ucns:_EdmTypeProperty
+  sh:datatype xsd:string ;
+  sh:in (
+    "TEXT"
+    "IMAGE"
+    "SOUND"
+    "VIDEO"
+    "3D"
+  ) ;
+  sh:message "The type must occur and it must be one of the following TEXT, IMAGE, SOUND, VIDEO" ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:name "Edm Type" ;
+  sh:path edm:type ;
+  .
+
+ucns:_EdmWebResourceTypeProperty
+  sh:hasValue edm:WebResource ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:message "An edm:WebResource should only have a edm:WebResource Type" ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:name "Edm Web Resource Type" ;
+  sh:path rdf:type ;
+  .
+
+ucns:_ErcWhatProperty
+  rdfs:comment "The `erc:what` property is drawn from the dc:title or the dc:description, in that order, if there are multiple `dc:title`s (or descriptiosns) the title is a concatenation of them with a `;` as the separator." ;
+  sh:datatype xsd:string ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:message "Every resource needs to have a what. It is drawn from dc:title and dc:description or is unknown." ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:name "What" ;
+  sh:path erc:what ;
+  .
+
+ucns:_ErcWhenKnownProperty
+  sh:equals dcterms:date ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:message "Every resource needs a when. It should equal the dcterms:date" ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:name "When Known" ;
+  sh:path erc:when ;
+  .
+
+ucns:_ErcWhenUnknownProperty
+  sh:in (
+    "(:unkn)"
+    "(:unav)"
+  ) ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:message "Every resource needs a when. It should equal the dcterms:date or be unknown" ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:name "When Unknown" ;
+  sh:path erc:when ;
+  .
+
+ucns:_ErcWhereProperty
+  sh:equals dcterms:identifier ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:message "Every resource needs a where field, drawn from the dcterms:identifier." ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:name "Where" ;
+  sh:path erc:where ;
+  .
+
+ucns:_ErcWhoProperty
+  sh:datatype xsd:string ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:message "Every resource needs to have a who told the story. This should be derived from dcterms:creator, dcterms:contributor, or dcterms:publisher, in that order." ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:name "Who" ;
+  sh:path erc:who ;
+  .
+
+ucns:_FnCollectionProperty
+  sh:message "Each aggregation belongs to at least one collection, sometimes it can be included in more than one collection." ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:name "Collection" ;
+  sh:or (
+    [
+      sh:datatype xsd:string ;
+    ]
+    [
+      sh:nodeKind sh:IRI ;
+    ]
+  ) ;
+  sh:path fn:collection ;
+  .
+
+ucns:_ModifiedProperty
+  sh:datatype xsd:dateTime ;
+  sh:message "There must be at least one modified triple, but it can have more than one, the datatype needs to be xsd:dateTime." ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:name "Modified" ;
+  sh:path dcterms:modified ;
+  .
+
+ucns:_OreDescribesProperty
+  sh:class ore:Aggregation ;
+  sh:message "Each Resource Map describes a ore:Aggregation, this must exist." ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:name "ORE describes" ;
+  sh:path ore:describes ;
+  .
+
+ucns:_OreIsDescribedByProperty
+  sh:class ore:ResourceMap ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:message "The aggregation describes the resource map." ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:name "Is Described By" ;
+  sh:path ore:isDescribedBy ;
+  .
+
+ucns:_OreProxyForProperty
+  sh:class edm:ProvidedCHO ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:message "Every proxy must link to the resource it is a proxy for." ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:name "Ore Proxy For Property" ;
+  sh:path ore:proxyFor ;
+  .
+
+ucns:_OreProxyInProperty
+  sh:class ore:Aggregation ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:message "Every proxy must link to the aggregation that represents the resource" ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:name "Ore Proxy In Property" ;
+  sh:path ore:proxyIn ;
+  .
+
+ucns:_OreProxyTypeProperty
+  sh:hasValue ore:Proxy ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:message "Every ore:Proxy must have one and only one rdf:type of ore:Proxy" ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:name "Ore Proxy Type" ;
+  sh:path rdf:type ;
+  .
+
+ucns:_PremisFixityProperty
+  sh:class <https://id.loc.gov/vocabulary/preservation/cryptographicHashFunctions/sha512> ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:message "A Premis Fixity should have the class of a Sha512 value." ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:name "Premis Fixity Property" ;
+  sh:path premis:fixity ;
+  .
+
+ucns:_PremisOriginalNameProperty
+  sh:datatype xsd:string ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:message "The original name for the file represented in the metadata." ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:name "Premis Original Name" ;
+  sh:path premis:originalName ;
+  .
+
+ucns:_PremisSizeProperty
+  sh:datatype xsd:integer ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:message "All premise size objects take an integer as a variable." ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:name "Premis Size Property" ;
+  sh:path premis:size ;
+  .
+
+ucns:_ProviderProperty
+  sh:datatype xsd:string ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:message "The provider property is a string matching the provider, this is optional." ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:name "Provider" ;
+  sh:path edm:provider ;
+  .
+
+ucns:_RdfsResourceTypeProperty
+  sh:hasValue rdfs:Resource ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:message "All rdfs:Resource can only have the rdfs:Resource type property." ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:name "Rdfs Resource Type Property" ;
+  sh:path rdf:type ;
+  .
+
+ucns:_ResourceMapTypeProperty
+  sh:hasValue ore:ResourceMap ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:message "Each of the instances of resource map should have exactly one type, ore:ResourceMap" ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:name "Resource Map Type" ;
+  sh:path rdf:type ;
+  .
+
+ucns:_Sha512RDFValueProperty
+  sh:datatype xsd:string ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:maxLength "128"^^xsd:integer ;
+  sh:message "The value of an rdf value is an xsd:string" ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:minLength "128"^^xsd:integer ;
+  sh:name "Rdf Value Sha512" ;
+  sh:path rdf:value ;
+  .
+
