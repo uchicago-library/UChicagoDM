@@ -577,6 +577,7 @@ ucns:_ErcWhereProperty
 ucns:_ErcWhoCreatorProperty 
   sh:path erc:who ;
   sh:message "Every resource needs to have a who told the story. This should be derived from dcterms:creator, dcterms:contributor, or dcterms:publisher, in that order." ;
+  rdfs:comment "The parent sh:or properties for this manage the order for which these are to be derived." ;
   sh:minCount 1 ;
   sh:maxCount 1 ;
   sh:equals dcterms:creator ;
