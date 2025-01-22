@@ -107,6 +107,12 @@ ucns:ProvidedCHOShape
     (
       ucns:_DcTitleProperty
       ucns:_DcDescriptionProperty
+    ) ,
+    (
+      ucns:_ErcWhoCreatorProperty
+      ucns:_ErcWhoContributorProperty
+      ucns:_ErcWhoPublisherProperty
+      ucns:_ErcWhoUnknownProperty
     )
     ;
   sh:property
@@ -120,7 +126,7 @@ ucns:ProvidedCHOShape
     ucns:_EdmTypeProperty ,
     ucns:_ErcWhatProperty ,
     ucns:_ErcWhereProperty ,
-    ucns:_ErcWhoProperty
+  # ucns:_ErcWhoProperty
     ;
   sh:targetClass edm:ProvidedCHO ;
   sh:xone (
@@ -567,6 +573,40 @@ ucns:_ErcWhereProperty
   sh:name "Where" ;
   sh:path erc:where ;
   .
+
+ucns:_ErcWhoCreatorProperty 
+  sh:path erc:who ;
+  sh:message "Every resource needs to have a who told the story. This should be derived from dcterms:creator, dcterms:contributor, or dcterms:publisher, in that order." ;
+  sh:minCount 1 ;
+  sh:maxCount 1 ;
+  sh:equals dcterms:creator ;
+.
+ucns:_ErcWhoContributorProperty 
+  sh:path erc:who ;
+  sh:message "Every resource needs to have a who told the story. This should be derived from dcterms:creator, dcterms:contributor, or dcterms:publisher, in that order." ;
+  sh:maxCount 1 ;
+  sh:minCount 1 ;
+  sh:equals dcterms:contributor ;
+.
+
+ucns:_ErcWhoPublisherProperty
+  sh:path erc:who ;
+  sh:message "Every resource needs to have a who told the story. This should be derived from dcterms:creator, dcterms:contributor, or dcterms:publisher, in that order." ;
+  sh:maxCount 1 ;
+  sh:minCount 1 ;
+  sh:equals dcterms:publisher ;
+.
+
+ucns:_ErcWhoUnknownProperty 
+  sh:path erc:who ;
+  sh:message "Every resource needs to have a who told the story. This should be derived from dcterms:creator, dcterms:contributor, or dcterms:publisher, in that order." ;
+  sh:maxCount 1 ;
+  sh:minCount 1 ;
+  sh:in (
+    "(:unkn)"
+    "(:unav)"
+  ) ;
+.
 
 ucns:_ErcWhoProperty
   sh:datatype xsd:string ;
