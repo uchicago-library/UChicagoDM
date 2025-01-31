@@ -1,12 +1,13 @@
 @prefix ark: <https://ark.lib.uchicago.edu/ark:61001/> .
 @prefix bf: <http://id.loc.gov/ontologies/bibframe/> .
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcam: <http://purl.org/dc/dcam/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix dma: <http://lib.uchicago.edu/dma/> .
-@prefix dcam: <http://purl.org/dc/dcam/> .
 @prefix edm: <http://www.europeana.eu/schemas/edm/> .
 @prefix erc: <https://www.dublincore.org/groups/kernel/spec/> .
 @prefix fn: <http://www.w3.org/2005/xpath-functions> .
+@prefix gvo: <http://vocab.getty.edu/ontology#> .
 @prefix icu: <http://lib.uchicago.edu/icu/> .
 @prefix lexvo: <https://www.iso.org/standard/39534.html> .
 @prefix olac: <http://www.language−archives.org/OLAC/metadata.html#> .
@@ -20,15 +21,8 @@
 @prefix uchicago: <http://lib.uchicago.edu/> .
 @prefix ucns: <http://lib.uchicago.edu/shapes/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix gvo: <http://vocab.getty.edu/ontology#> . 
 
-#############################################################
-#
-# Prefix Declarations
-#
-#############################################################
-
-ucns:
+<http://lib.uchicago.edu/shapes/>
   sh:declare
     [
       sh:namespace "http://purl.org/dc/elements/1.1/" ;
@@ -40,12 +34,6 @@ ucns:
     ]
     ;
   .
-
-#############################################################
-#
-# Node Shapes
-#
-#############################################################
 
 ucns:AggregationShape
   a sh:NodeShape ;
@@ -116,17 +104,16 @@ ucns:ProvidedCHOShape
     )
     ;
   sh:property
-    ucns:_DcTypeProperty ,
     ucns:_ArkDctermsIdentifierProperty ,
     ucns:_DcContributorProperty ,
     ucns:_DcLanguageProperty ,
+    ucns:_DcTypeProperty ,
     ucns:_DctermsDateProperty ,
     ucns:_DctermsLanguageProperty ,
     ucns:_DctermsTypeProperty ,
     ucns:_EdmTypeProperty ,
     ucns:_ErcWhatProperty ,
-    ucns:_ErcWhereProperty ,
-  # ucns:_ErcWhoProperty
+    ucns:_ErcWhereProperty
     ;
   sh:targetClass edm:ProvidedCHO ;
   sh:xone (
@@ -169,12 +156,6 @@ ucns:Sha512Shape
     ;
   sh:targetClass <https://id.loc.gov/vocabulary/preservation/cryptographicHashFunctions/sha512> ;
   .
-
-#############################################################
-#
-# Property Shapes
-#
-#############################################################
 
 ucns:_AggregationTypeProperty
   sh:hasValue ore:Aggregation ;
@@ -313,23 +294,22 @@ ucns:_DcTitleProperty
   .
 
 ucns:_DcTypeProperty
-  #sh:class dcterms:DCMIType ;
   rdfs:comment """The `dc:type` property does not belong to the class 
 `dcterms:DCMIType` in the RDF sense, rather, it has a `dcam` property 
 `memberOf` to show that it belongs to that class. I am not sure if I understand 
 why it was modeled this way, but that is why we are linking to a node shape, that 
 constrains it this way.
   """ ;
-  sh:node [
-    rdf:type sh:NodeShape ;
-    sh:property [
-      sh:path dcam:memberOf ;
-      sh:hasValue dcterms:DCMIType ;
-    ] ;
-  ] ;
   sh:message "All term types should belong to the DCM class" ;
   sh:minCount "1"^^xsd:integer ;
   sh:name "Type" ;
+  sh:node [
+    a sh:NodeShape ;
+    sh:property [
+      sh:hasValue dcterms:DCMIType ;
+      sh:path dcam:memberOf ;
+    ] ;
+  ] ;
   sh:path dc:type ;
   .
 
@@ -420,18 +400,27 @@ ucns:_DctermsLanguageProperty
   .
 
 ucns:_DctermsSpatialProperty
-  # sh:datatype xsd:string ;
   sh:message "The spatial property should have TGN identifier." ;
   sh:minCount "1"^^xsd:integer ;
   sh:name "Spatial" ;
-  sh:path dcterms:spatial ;
   sh:or (
-    [ sh:class gvo:PhysAdminPlaceConcept ]
-    [ sh:class gvo:PhysPlaceConcept ]
-    [ sh:class gvo:AdminPlaceConcept ]
-    [ sh:hasValue "(:unav)" ]
-    [ sh:hasValue "(:unkn)" ]
-  )
+    [
+      sh:class gvo:PhysAdminPlaceConcept ;
+    ]
+    [
+      sh:class gvo:PhysPlaceConcept ;
+    ]
+    [
+      sh:class gvo:AdminPlaceConcept ;
+    ]
+    [
+      sh:hasValue "(:unav)" ;
+    ]
+    [
+      sh:hasValue "(:unkn)" ;
+    ]
+  ) ;
+  sh:path dcterms:spatial ;
   .
 
 ucns:_DctermsTemporalProperty
@@ -454,9 +443,9 @@ We can add a sparql constraint to a Property Shape by
 
   """ ;
   sh:message "The dcterms:type needs to be the same as the dc:type" ;
+  sh:minCount "1"^^xsd:integer ;
   sh:name "Dcterms Type" ;
   sh:path dcterms:type ;
-  sh:minCount 1 ;
   sh:sparql [
     a sh:SPARQLConstraint ;
     sh:message "Values of dcterms:Types match  the dc:type" ;
@@ -574,41 +563,22 @@ ucns:_ErcWhereProperty
   sh:path erc:where ;
   .
 
-ucns:_ErcWhoCreatorProperty 
-  sh:path erc:who ;
-  sh:message "Every resource needs to have a who told the story. This should be derived from dcterms:creator, dcterms:contributor, or dcterms:publisher, in that order." ;
-  rdfs:comment "The parent sh:or properties for this manage the order for which these are to be derived." ;
-  sh:minCount 1 ;
-  sh:maxCount 1 ;
-  sh:equals dcterms:creator ;
-.
-
-ucns:_ErcWhoContributorProperty 
-  sh:path erc:who ;
-  sh:message "Every resource needs to have a who told the story. This should be derived from dcterms:creator, dcterms:contributor, or dcterms:publisher, in that order." ;
-  sh:maxCount 1 ;
-  sh:minCount 1 ;
+ucns:_ErcWhoContributorProperty
   sh:equals dcterms:contributor ;
-.
-
-ucns:_ErcWhoPublisherProperty
-  sh:path erc:who ;
+  sh:maxCount "1"^^xsd:integer ;
   sh:message "Every resource needs to have a who told the story. This should be derived from dcterms:creator, dcterms:contributor, or dcterms:publisher, in that order." ;
-  sh:maxCount 1 ;
-  sh:minCount 1 ;
-  sh:equals dcterms:publisher ;
-.
-
-ucns:_ErcWhoUnknownProperty 
+  sh:minCount "1"^^xsd:integer ;
   sh:path erc:who ;
+  .
+
+ucns:_ErcWhoCreatorProperty
+  rdfs:comment "The parent sh:or properties for this manage the order for which these are to be derived." ;
+  sh:equals dcterms:creator ;
+  sh:maxCount "1"^^xsd:integer ;
   sh:message "Every resource needs to have a who told the story. This should be derived from dcterms:creator, dcterms:contributor, or dcterms:publisher, in that order." ;
-  sh:maxCount 1 ;
-  sh:minCount 1 ;
-  sh:in (
-    "(:unkn)"
-    "(:unav)"
-  ) ;
-.
+  sh:minCount "1"^^xsd:integer ;
+  sh:path erc:who ;
+  .
 
 ucns:_ErcWhoProperty
   sh:datatype xsd:string ;
@@ -616,6 +586,25 @@ ucns:_ErcWhoProperty
   sh:message "Every resource needs to have a who told the story. This should be derived from dcterms:creator, dcterms:contributor, or dcterms:publisher, in that order." ;
   sh:minCount "1"^^xsd:integer ;
   sh:name "Who" ;
+  sh:path erc:who ;
+  .
+
+ucns:_ErcWhoPublisherProperty
+  sh:equals dcterms:publisher ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:message "Every resource needs to have a who told the story. This should be derived from dcterms:creator, dcterms:contributor, or dcterms:publisher, in that order." ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:path erc:who ;
+  .
+
+ucns:_ErcWhoUnknownProperty
+  sh:in (
+    "(:unkn)"
+    "(:unav)"
+  ) ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:message "Every resource needs to have a who told the story. This should be derived from dcterms:creator, dcterms:contributor, or dcterms:publisher, in that order." ;
+  sh:minCount "1"^^xsd:integer ;
   sh:path erc:who ;
   .
 
