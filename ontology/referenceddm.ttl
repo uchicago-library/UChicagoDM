@@ -1,0 +1,719 @@
+@prefix lexvo:    <https://www.iso.org/standard/39534.html> .
+@prefix premis:   <http://www.loc.gov/premis/rdf/v3/> .
+@prefix sh:       <http://www.w3.org/ns/shacl#> .
+@prefix fn:       <http://www.w3.org/2005/xpath-functions> .
+@prefix skos:     <http://www.w3.org/2004/02/skos/core#> .
+@prefix owl:      <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix ore:      <http://www.openarchives.org/ore/terms/> .
+@prefix olac:     <http://www.language-archives.org/OLAC/1.1/> .
+@prefix edm:      <http://www.europeana.eu/schemas/edm/> .
+@prefix gvo:      <http://vocab.getty.edu/ontology#> .
+@prefix erc:      <https://www.dublincore.org/groups/kernel/spec/> .
+@prefix dcterms:  <http://purl.org/dc/terms/> .
+@prefix dc:       <http://purl.org/dc/elements/1.1/> .
+@prefix dcam:     <http://purl.org/dc/dcam/> .
+@prefix uchicago: <http://lib.uchicago.edu/> .
+@prefix rel:      <http://id.loc.gov/vocabulary/relators/> .
+@prefix bf:       <http://id.loc.gov/ontologies/bibframe/> .
+
+###########################################################
+# Classes
+###########################################################
+
+  dcterms:FileFormat a owl:Class .
+  dcterms:RightsStatement a owl:Class .
+  edm:Agent a owl:Class .
+  edm:ProvidedCHO a owl:Class .
+  edm:WebResource a owl:Class .
+  gvo:AdminPlaceConcept a owl:Class .
+  gvo:Subject a owl:Class .
+  <https://id.loc.gov/vocabulary/preservation/cryptographicHashFunctions/sha512> a owl:Class .
+  ore:Aggregation a owl:Class .
+  ore:Proxy a owl:Class .
+  ore:ResourceMap a owl:Class .
+
+
+  premis:File
+  premis:Bitstream
+  prmis:IntelectualEntity
+  premis:Representation
+
+
+###########################################################
+# Predicates
+###########################################################
+
+bf:agent
+  a
+    owl:DatatypeProperty ,
+    owl:ObjectProperty
+    ;
+  rdfs:label "Associated agent" ;
+  skos:prefLabel "associated agent"@en ;
+  dcterms:modified
+    "2016-04-21 (New)" ,
+    "2021-06-09 (Broadened range [GH63])"
+    ;
+  rdfs:domain rdfs:Resource ;
+  rdfs:range rdfs:Resource ;
+  skos:definition "Entity associated with a resource or element of description, such as the name of the entity responsible for the content or of the publication, printing, distribution, issue, release or production of a resource." ;
+  rdfs:comment "Local practice is to use the bf:agent for the semantic web links; and the uchicago:agent for the person string." ;
+  .
+
+bf:content a owl:ObjectProperty, owl:DatatypeProperty ;
+  rdfs:label "Content type" ;
+  skos:prefLabel "content type"@en ;
+  skos:definition "Categorization reflecting the fundamental form of communication in which the content is expressed and the human sense through which it is intended to be perceived." ;
+  rdfs:domain bf:Work ;
+  rdfs:range rdfs:Resource ;
+  .
+
+bf:electronicLocator
+  a
+    owl:DatatypeProperty ,
+    owl:ObjectProperty
+    ;
+  rdfs:label "Electronic location" ;
+  skos:prefLabel "electronic location"@en ;
+  dcterms:modified
+    "2016-04-21 (New)" ,
+    "2021-06-09 (Removed domain [GH66])"
+    ;
+  rdfs:domain rdfs:Resource ;
+  rdfs:range rdfs:Resource ;
+  skos:definition "Electronic location from which the resource is available." ;
+  rdfs:comment "Used for webResources" ;
+  dcam:domainIncludes edm:WebResource ;
+  .
+
+bf:genreForm
+  a
+    owl:DatatypeProperty ,
+    owl:ObjectProperty
+    ;
+  rdfs:label "Genre/form" ;
+  skos:prefLabel "genre/form"@en ;
+  rdfs:comment "Suggested use - With Work, Instance or Item" ;
+  dcterms:modified
+    "2016-04-21 (New)" ,
+    "2021-06-09 (Broadened range [GH16])"
+    ;
+  rdfs:range rdfs:Resource ;
+  skos:definition "Form category or genre to which a resource belongs" ;
+  .
+
+bf:place
+  a
+    owl:DatatypeProperty ,
+    owl:ObjectProperty
+    ;
+  rdfs:label "Place" ;
+  skos:prefLabel "place"@en ;
+  dcterms:modified
+    "2016-04-21 (New)" ,
+    "2021-06-09 (Broadened range [GH19])"
+    ;
+  rdfs:domain rdfs:Resource ;
+  rdfs:range rdfs:Resource ;
+  skos:definition "Geographic location or place entity associated with a resource or element of description, such as the place associated with the publication, printing, distribution, issue, release or production of a resource, place of an event." ;
+  rdfs:comment "We are using this for of-ness. use dcterms:spatial for about-ness" ;
+  .
+
+dc:description a owl:AnnotationProperty ;
+  rdfs:label "Description" ;
+  skos:prefLabel "description"@en ;
+  skos:definition "An account of the resource." ;
+  skos:scopeNote "Description may include but is not limited to: an abstract, a table of contnets a graphical representation, or a free-text account of the resource." ;
+  skos:editorialNote "A second property with the same name as this property has been declared in the dcterms: namespace. See the Introduction to the document DCMI Metadata Terms for an explanation." ;
+  .
+
+dc:identifier a owl:AnnotationProperty ;
+  rdfs:label "Identifier" ;
+  skos:prefLabel "identifier"@en ;
+  skos:definition "An unambiguous reference to the resource within a given context." ;
+  skos:scopeNote "Recommended practice is to identify the resource by means of a string conforming to an identification system." ;
+  skos:editorialNote "A second property with the same name as this property has been declared in the dcterms: namespace. See the Introduction to the document DCMI Metadata Terms for an explanation." ;
+  rdfs:comment "Local practice is to use dcterms:identifier for the ARK ID, and dc:identifier for the source identifier (like the db key)" ;
+  .
+
+dc:language a owl:AnnotationProperty ;
+  rdfs:label "Language" ;
+  skos:prefLabel "Language"@en ;
+  skos:definition "A language of the resource." ;
+  skos:scopeNote "Recommended practice is to use either a non-literal value representing a language from a controlled vocabulary such as ISO 639-2 or ISO 639-3, or a literal value consisting of an IETF Best Current Practice 47 [IETF-BCP47] language tag." ;
+  skos:editorialNote "A second property with the same name as this property has been declared in the dcterms: namespace. See the Introduction to the document DCMI Metadata Terms for an explanation." ;
+  .
+
+dc:rights a owl:AnnotationProperty ;
+  rdfs:label "Rights" ;
+  skos:prefLabel "rights"@en ;
+  skos:definition "Information about rights held in and over the resource." ;
+  skos:scopeNote "Typically, rights information includes a statement about various property rights associated with the resource, including intellectual property rights." ;
+  skos:editorialNote "A second property with the same name as this property has been declared in the dcterms: namespace. See the Introduction to the document DCMI Metadata Terms for an explanation." ;
+  .
+
+dc:subject a owl:AnnotationProperty ;
+  rdfs:label "Subject" ;
+  skos:prefLabel "subject"@en ;
+  skos:definition "A topic of the resource" ;
+  skos:scopeNote "Recommended practice is to refer to the subject with a URI. If this is not possible or feasible, a literal value that identifies the subject may be provided. Both should preferably refer to a subject in a controlled vocabulary." ;
+  rdfs:subPropertyOf dc:subject ;
+  .
+
+dc:title a owl:AnnotationProperty ;
+  rdfs:label "Title" ;
+  skos:prefLabel "title"@en ;
+  skos:definition "A name given to the resource." ;
+  skos:editorialNote "	A second property with the same name as this property has been declared in the dcterms: namespace. See the Introduction to the document DCMI Metadata Terms for an explanation." ;
+  .
+
+dc:type a owl:AnnotationProperty ;
+  rdfs:label "Type" ;
+  skos:prefLabel "type"@en ;
+  skos:definition "The nature or genre of the resource." ;
+  skos:scopeNote "Recommended practice is to use a controlled vocabulary such as the DCMI Type Vocabulary [DCMI-TYPE]. To describe the file format, physical medium, or dimensions of the resource, use the Format element." ; 
+  skos:editorialNote "A second property with the same name as this property has been declared in the dcterms: namespace. See the Introduction to the document DCMI Metadata Terms for an explanation." ;
+  .
+
+dcam:memberOf a owl:AnnotationProperty ;
+  rdfs:label "Member Of" ;
+  skos:prefLabel "member of"@en ;
+  skos:definition "A relationship between a resource and a vocabulary encoding scheme which indicates that the resource is a member of a set." ;
+  dcam:rangeIncludes dcam:VocabularyEncodingScheme ;
+  rdfs:comment "This is used for the DCMI-Type vocabularies, not used currently for the data." ;
+  .
+
+dcterms:accessRights a owl:AnnotationProperty ;
+  rdfs:label "Access Rights" ;
+  rdfs:subPropertyOf dc:rights , dcterms:rights ;
+  skos:prefLabel "access rights"@en ;
+  skos:definition "Information about who access the resource or an indication of its security status." ;
+  skos:scopeNote "Access Rights may include information regarding access or restrictions based on privacy, security, or other policies." ;
+  dcam:rangeIncludes dcterms:RightsStatment ;
+  .
+
+dcterms:alternative a owl:AnnotationProperty ;
+  rdfs:label "Alternative Title" ;
+  skos:prefLabel "alternative title"@en ;
+  skos:definition "An alternative name for the resource." ;
+  skos:scopeNote "The distinction between titles and alternative titles is application-specific." ;
+  dcam:rangeIncludes rdfs:Literal ;
+  rdfs:subPropertyOf dc:title , dcterms:title ;
+  .
+
+dcterms:contributor a owl:AnnotationProperty ;
+  rdfs:label "Contributor" ;
+  skos:prefLabel "contributor"@en ;
+  skos:definition "An entity responsible for making contributions to the resource." ;
+  skos:scopeNote "The guidelines for using names of persons or organizations as creators apply to contributors." ;
+  dcam:rangeIncludes dcterms:Agent ;
+  rdfs:subPropertyOf dc:Contributor ;
+  .
+
+dcterms:created a owl:AnnotationProperty ;
+  rdfs:label "Date Created" ;
+  skos:prefLabel "date created"@en ;
+  skos:definition "Date of creation of the resource." ;
+  skos:scopeNote "Recommended practice is to describe the date, date/time, or period of time as recommended for the property Date, of which this is a subproperty." ;
+  dcam:rangeIncludes rdfs:Literal ;
+  dcam:domainIncludes ore:ResourceMap ;
+  rdfs:comment "local practice is to use created in the ore:ResoruceMap." ;
+  rdfs:subPropertyOf dc:date , dcterms:date ;
+  .
+
+dcterms:creator a owl:AnnotationProperty ;
+  rdfs:label "Creator" ;
+  skos:prefLabel "creator"@en ;
+  skos:definition "An entity responsible for making the resource." ;
+  skos:scopeNote "Recommended practice is to identify the creator with a URI. If this is not possible or feasible, a literal value that identifies the creator may be provided." ;
+  dcam:rangeIncludes dcterms:Agent ;
+  owl:equivalentProperty <http://xmlns.com/foaf/0.1/maker> ;
+  .
+
+dcterms:date a owl:AnnotationProperty ;
+  rdfs:label "Date" ;
+  skos:prefLabel "date"@en ;
+  skos:definition "A point or period of time associated with an event in the lifecycle of the resoruce" ;
+  skos:scopeNote "	Date may be used to express temporal information at any level of granularity. Recommended practice is to express the date, date/time, or period of time according to ISO 8601-1 [ISO 8601-1] or a published profile of the ISO standard, such as the W3C Note on Date and Time Formats [W3CDTF] or the Extended Date/Time Format Specification [EDTF]. If the full date is unknown, month and year (YYYY-MM) or just year (YYYY) may be used. Date ranges may be specified using ISO 8601 period of time specification in which start and end dates are separated by a '/' (slash) character. Either the start or end date may be missing." ;
+  skos:editorialNote "Local preactice is to use EDTF format" ;
+  dcam:rangeIncludes rdfs:Literal ;
+  rdfs:subPropertyOf dc:date ;
+  .
+
+dcterms:description a owl:AnnotationProperty ;
+  rdfs:label "Description" ;
+  skos:prefLabel "description"@en ;
+  skos:definition "An account of the resource" ;
+  skos:scopeNote "Description may include but is not limited to: an abstract, a table of contents, a graphical representation, or a free-text account of the resource." ;
+  rdfs:subPropertyOf dc:description ;
+  .
+
+dcterms:format a owl:AnnotationProperty ;
+  rdfs:label "Format" ;
+  skos:prefLabel "format"@en ;
+  skos:definition "The file format, physical medium, or dimensions of the resource." ;
+  skos:scopeNote "	Recommended practice is to use a controlled vocabulary where available. For example, for file formats one could use the list of Internet Media Types [MIME]. Examples of dimensions include size and duration." ;
+  rdfs:comment "This will not be handled in OCHRE per se, but will be generated by the digital library" ;
+  dcam:rangeIncludes dcterms:MediaType , dcterms:Extent ;
+  dcam:domainIncludes edm:WebResource ;
+  rdfs:subPropertyOf dc:format ;
+  .
+
+dcterms:hasFormat a owl:ObjectProperty ;
+  rdfs:label "Has Format" ;
+  skos:prefLabel "has format"@en ;
+  skos:definition "A related resource that is substantially the same as the pre-existing described resource, but in another format." ;
+  skos:scopeNote "This property is intended to be used with non-literal values. This property is an inverse property of Is Format Of." ;
+  rdfs:subPropertyOf dc:relation , dcterms:relation ;
+  .
+
+dcterms:hasPart a owl:AnnotationProperty ; 
+  rdfs:label "Has Part" ;
+  skos:prefLabel "has part"@en ;
+  skos:definition "A related resource that is included either physically or logically in the described resource." ;
+  skos:scopeNote "This property is intended to be used with non-literal values. This property is an inverse property of Is Part Of." ;
+  rdfs:subPropertyOf dc:relation, dcterms:relation ;
+  .
+
+dcterms:identifier
+  dcterms:description "Recommended practice is to identify the resource by means of a string conforming to an identification system. Examples include International Standard Book Number (ISBN), Digital Object Identifier (DOI), and Uniform Resource Name (URN).  Persistent identifiers should be provided as HTTP URIs."@en ;
+  skos:scopeNote "Recommended practice is to identify the resource by means of a string conforming to an identification system. Examples include International Standard Book Number (ISBN), Digital Object Identifier (DOI), and Uniform Resource Name (URN).  Persistent identifiers should be provided as HTTP URIs."@en ;
+  dcterms:issued "2008-01-14"^^<http://www.w3.org/2001/XMLSchema#date> ;
+  a rdf:Property , owl:AnnotationProperty ;
+  skos:definition "An unambiguous reference to the resource within a given context."@en ;
+  rdfs:isDefinedBy <http://purl.org/dc/terms/> ;
+  rdfs:label "Identifier"@en ;
+  skos:prefLabel "identifier"@en ;
+  rdfs:range rdfs:Literal ;
+  rdfs:subPropertyOf dc:itentifier ;
+  .
+
+dcterms:hasFormat
+  dcterms:description "This property is intended to be used with non-literal values. This property is an inverse property of Is Format Of."@en ;
+  skos:scopeNote "This property is intended to be used with non-literal values. This property is an inverse property of Is Format Of."@en ;
+  dcterms:issued "2000-07-11"^^<http://www.w3.org/2001/XMLSchema#date> ;
+  a rdf:Property , owl:AnnotationProperty ;
+  rdfs:comment "A related resource that is substantially the same as the pre-existing described resource, but in another format."@en ;
+  skos:definition "A related resource that is substantially the same as the pre-existing described resource, but in another format." ;
+  rdfs:isDefinedBy <http://purl.org/dc/terms/> ;
+  rdfs:label "Has Format"@en ;
+  skos:prefLabel "has format"@en ;
+  owl:inverseOf dcterms:isFormatOf ;
+  rdfs:subPropertyOf dc:relation , dcterms:relation .
+
+dcterms:hasPart
+  dcterms:description "This property is intended to be used with non-literal values. This property is an inverse property of Is Part Of."@en ;
+  skos:scopeNote "This property is intended to be used with non-literal values. This property is an inverse property of Is Part Of."@en ;
+  dcterms:issued "2000-07-11"^^<http://www.w3.org/2001/XMLSchema#date> ;
+  a rdf:Property , owl:AnnotationProperty ;
+  rdfs:comment "A related resource that is included either physically or logically in the described resource."@en ;
+  skos:definition "A related resource that is included either physically or logically in the described resource."@en ;
+  rdfs:isDefinedBy <http://purl.org/dc/terms/> ;
+  rdfs:label "Has Part"@en ;
+  skos:prefLabel "has part"@en ;
+  rdfs:subPropertyOf dc:relation, dcterms:relation .
+
+dcterms:isPartOf
+  dcterms:description "This property is intended to be used with non-literal values. This property is an inverse property of Has Part."@en ;
+  skos:scopeNote "This property is intended to be used with non-literal values. This property is an inverse property of Has Part."@en ;
+  dcterms:issued "2000-07-11"^^<http://www.w3.org/2001/XMLSchema#date> ;
+  a rdf:Property, a owl:AnnotationProperty ;
+  rdfs:comment "A related resource in which the described resource is physically or logically included."@en ;
+  skos:definition "A related resource in which the described resource is physically or logically included."@en ;
+  rdfs:isDefinedBy <http://purl.org/dc/terms/> ;
+  rdfs:label "Is Part Of"@en ;
+  skos:prefLabel "is part of"@en ;
+  owl:inverseOf dcterms:hasPart ;
+  rdfs:subPropertyOf dc:relation, dcterms:relation .
+
+dcterms:issued
+  dcterms:description "Recommended practice is to describe the date, date/time, or period of time as recommended for the property Date, of which this is a subproperty."@en ;
+  skos:scopeNote "Recommended practice is to describe the date, date/time, or period of time as recommended for the property Date, of which this is a subproperty."@en ;
+  dcterms:issued "2000-07-11"^^<http://www.w3.org/2001/XMLSchema#date> ;
+  a rdf:Property ;
+  rdfs:comment "Date of formal issuance of the resource."@en ;
+  rdfs:comment "This property is not used in local practice, but imported for the dcterm definitions." ;
+  skos:description "Date of formal issuance of the resource."@en ;
+  rdfs:isDefinedBy <http://purl.org/dc/terms/> ;
+  rdfs:label "Date Issued"@en ;
+  skos:prefLabel "date issued"@en ;
+  rdfs:range rdfs:Literal ;
+  rdfs:subPropertyOf <http://purl.org/dc/elements/1.1/date>, dcterms:date .
+
+dcterms:language a owl:AnnotationProperty ;
+  rdfs:subPropertyOf dc:language ;
+  rdfs:label "Language" ;
+  skos:prefLabel "Language"@en ;
+  skos:definition "A language of the resource" ;
+  skos:scopeNote "Recommended practice is to use either a non-literal value representing a language from a controlled vocabulary such as ISO 639-2 or ISO 639-3, or a literal value consisting of an IETF Best Current Practice 47 [IETF-BCP47] language tag." ;
+  skos:editorialNote "Range includes dcterms:LinguisticSystem" ;
+  dcam:rangeIncludes dcterms:LinguisticSystem ;
+  .
+
+dcterms:medium a owl:AnnotationProperty ;
+  rdfs:label "Medium" ;
+  skos:prefLabel "medium"@en ;
+  skos:definition "The material or physical carrier of the resource." ;
+  dcam:rangeIncludes dcterms:PhysicalMedium ;
+  dcam:domainIncludes dcterms:PhysicalResource ;
+  rdfs:subPropertyOf dc:format , dcterms:format ;
+  .
+
+dcterms:modified 
+  dcam:domainIncludes ore:ResourceMap ;
+  dcterms:description "Recommended practice is to describe the date, date/time, or period of time as recommended for the property Date, of which this is a subproperty."@en ;
+  skos:scopeNote "Recommended practice is to describe the date, date/time, or period of time as recommended for the property Date, of which this is a subproperty."@en ;
+  dcterms:issued "2000-07-11"^^<http://www.w3.org/2001/XMLSchema#date> ;
+  a rdf:Property, owl:AnnotationProperty ;
+  rdfs:comment "Date on which the resource was changed."@en ;
+  skos:definition "Date on which the resource was changed."@en ;
+  rdfs:isDefinedBy <http://purl.org/dc/terms/> ;
+  rdfs:label "Date Modified"@en ;
+  skos:prefLabel "date modified"@en ;
+  rdfs:range rdfs:Literal ;
+  rdfs:subPropertyOf dc:date , dcterms:date .
+  .
+
+dcterms:publisher a owl:AnnotationProperty ;
+  rdfs:comment "used for the description of the DCMI Types. Vocabulary definitions." ;
+  skos:prefLabel "publisher"@en ;
+  skos:definition "An entity responsible for making the resource available." ;
+  dcam:rangeIncludes dcterms:Agent ;
+  .
+
+dcterms:rights a owl:AnnotationProperty ;
+  rdfs:subPropertyOf dc:rights ;
+  rdfs:label "Rights" ;
+  skos:prefLabel "rights"@en ;
+  skos:definition "Information about rights held in and over the resource." ;
+  skos:scopeNote "Typically, rights information includes a statement about various property rights associated with the resource, including intellectual property rights. Recommended practice is to refer to a rights statement with a URI. If this is not possible or feasible, a literal value (name, label, or short text) may be provided." ;
+  skos:editorialNote "Range includes: dcterms:RightsStatement" ;
+  dcam:rangeIncludes dcterms:RightsStatement ;
+  rdfs:comment "We are using this to describe Campus, Public, Restricted. Perhaps these should be formalized into a vocabulary." ;
+  .
+    
+dcterms:spatial a owl:AnnotationProperty ; 
+  rdfs:label "Spatial Coverage" ;
+  skos:prefLabel "spatial"@en ;
+  skos:definition "Spatial characteristics of the resource." ;
+  skos:scopeNote "dcterms:spatial is used to record the place depicted in the CHO and other locations associated with it as opposed to edm:currentLocation which is used only to record the place where the CHO is currently held (e.g. a museum or gallery)." ;
+  rdfs:comment "I believe this means that it can be used for both of-ness and about-ness" ;
+  dcam:rangeIncludes dcterms:Location ;
+  rdfs:subPropertyOf dc:coverage, dcterms:coverage ;
+  .
+
+dcterms:temporal a owl:AnnotationProperty ;
+  dcam:rangeIncludes dcterms:PeriodOfTime ;
+  dcterms:issued "2000-07-11"^^<http://www.w3.org/2001/XMLSchema#date> ;
+  a rdf:Property , owl:AnnotationProperty ;
+  rdfs:comment "Temporal characteristics of the resource."@en ;
+  rdfs:isDefinedBy <http://purl.org/dc/terms/> ;
+  rdfs:label "Temporal Coverage"@en ;
+  skos:prefLabel "temoral coverage"@en ;
+  rdfs:subPropertyOf dc:coverage, dcterms:coverage .
+  .
+
+dcterms:title
+  dcterms:issued "2008-01-14"^^<http://www.w3.org/2001/XMLSchema#date> ;
+  a rdf:Property , owl:AnnotationProperty ;
+  rdfs:comment "A name given to the resource."@en ;
+  skos:definition "A name given to the resource."n ;
+  rdfs:isDefinedBy <http://purl.org/dc/terms/> ;
+  rdfs:label "Title"@en ;
+  skos:prefLabel "title"@en ;
+  rdfs:range rdfs:Literal ;
+  rdfs:subPropertyOf <http://purl.org/dc/elements/1.1/title> ;
+  .
+
+dcterms:type
+  dcterms:description "Recommended practice is to use a controlled vocabulary such as the DCMI Type Vocabulary [[DCMI-TYPE](http://dublincore.org/documents/dcmi-type-vocabulary/)]. To describe the file format, physical medium, or dimensions of the resource, use the property Format."@en ;
+  skos:scopeNote "Recommended practice is to use a controlled vocabulary such as the DCMI Type Vocabulary [[DCMI-TYPE](http://dublincore.org/documents/dcmi-type-vocabulary/)]. To describe the file format, physical medium, or dimensions of the resource, use the property Format."@en ;
+  dcterms:issued "2008-01-14"^^<http://www.w3.org/2001/XMLSchema#date> ;
+  a rdf:Property , owl:AnnotationProperty ;
+  rdfs:comment "The nature or genre of the resource."@en ;
+  skos:definition "The nature or genre of the resource."@en ;
+  rdfs:isDefinedBy <http://purl.org/dc/terms/> ;
+  rdfs:label "Type"@en ;
+  skos:prefLabel "type"@en ;
+  rdfs:subPropertyOf dc:type ; 
+  .
+
+
+
+edm:aggregatedCHO a owl:ObjectProperty ;
+	rdfs:label "Aggregated Cultural Heritage Object"@en ;
+  skos:prefLabel "aggregated cultural heritage object"@en ;
+	skos:definition "This property associates an ORE aggregation with the cultural heritage object(s) (CHO for short) it is about."@en ;
+	rdfs:subPropertyOf ore:aggregates , dc:subject , <http://www.cidoc-crm.org/rdfs/cidoc-crm#P129_is_about> ;
+	rdfs:domain ore:Aggregation ;
+	rdfs:range :ProvidedCHO ;
+  .
+
+edm:dataProvider a rdf:Property , owl:AnnotationProperty ;
+	rdfs:label "Data Provider"@en ;
+  skos:prefLabel "data provider"@en ;
+	skos:definition "The name or identifier of the organisation who contributes data indirectly to an aggregation service (e.g. Europeana)."@en ;
+	rdfs:subPropertyOf dcterms:provenance ;
+	rdfs:domain ore:Aggregation ;
+	rdfs:range edm:Agent .
+
+edm:isShownAt a owl:ObjectProperty ;
+	rdfs:label "Is Shown At"@en ;
+  skos:prefLabel "is shown at"@en ;
+	skos:definition "An unambiguous URL reference to the digital object on the providerÂ’s web site in its full information context."@en ;
+	rdfs:subPropertyOf edm:hasView ;
+	rdfs:range edm:WebResource ;
+  .
+
+edm:isShownBy a owl:ObjectProperty ;
+	rdfs:label "Is Shown By"@en ;
+  skos:prefLabel "is shown by"@en ;
+	skos:definition "An unambiguous URL reference to the digital object on the providerÂ’s web site in the best available resolution/quality."@en ;
+	rdfs:subPropertyOf :hasView ;
+	rdfs:range edm:WebResource ;
+  .
+
+edm:object a owl:ObjectProperty ;
+	rdfs:label "Object"@en ;
+  skos:prefLabel "object"@en ;
+	skos:definition """The URL of a thumbnail representing the digital object or, if there is no such
+thumbnail, the URL of the digital object in the best resolution available on the
+web site of the data provider from which a thumbnail could be generated. This will often be the same URL as given in edm:isShownBy."""@en ;
+	rdfs:subPropertyOf edm:hasView ;
+	rdfs:range edm:WebResource ;
+  .
+
+edm:provider a rdf:Property ;
+	rdfs:label "Provider"@en ;
+  skos:prefLabel "provider"@en
+	skos:definition "The name or identifier of the organization who delivers data directly to an aggregation service (e.g. Europeana)"@en ;
+	rdfs:subPropertyOf edm:hasMet ;
+	rdfs:range edm:Agent .
+
+edm:rights a owl:ObjectProperty ;
+  rdfs:subPropertyOf dc:rights ;
+  rdfs:label "Europeana Rights" ;
+  rdfs:comment "Most of these definitions come from the pdf at https://pro.europeana.eu/files/Europeana_Professional/Share_your_data/Technical_requirements/EDM_Documentation//EDM_Definition_v5.2.8_102017.pdf" ;
+  skos:definition "Information about copyright of the digital object as specified by isShownBy and isShownAt" ,
+"""Information about copyright, usage and access rights of the digital
+objects in Europeana that represent the source cultural heritage object
+described in the data.
+Note: This property also exists in the ESE namespace
+""" ;
+  skos:prefLabel "Standardized Rights Statement"@en ;
+  skos:scopeNote "Mandatory for the ore:Aggregation, optional for edm:WebResource (Minimum: 0 or 1, Maximum: 1)" ;
+  skos:example "Among others, Europeana accepts licenses from the set defined by the Creative Commons initiative. For example, http://creativecommons.org/licenses/by-nd/4.0/" ;
+  skos:editorialNote "To support discovery by associated rights and access permissions this property will hold the URI of a rights statement. In the context of Europeana the value must come from the set defined at http://pro.europeana.eu/available-rights-statements" ;
+  .
+
+edm:type a owl:DatatypeProperty ;
+	rdfs:label "Europeana Type"@en ;
+  skos:prefLabel "Europeana Type"@en ;
+	skos:definition "The Europeana material type of the resource"@en ;
+	rdfs:subPropertyOf dc:type ;
+	dcam:rangeIncludes ( "TEXT" , "IMAGE" , "SOUND" , "VIDEO" , "3D" ) ;
+  .
+
+erc:what a owl:AnnotationProperty ;
+  skos:prefLabel "erc what"@en ;
+  skos:definition " The value is drawn from dc:title or dc:description, in that order." ;
+  .
+
+erc:when a owl:AnnotationProperty ;
+  skos:prefLabel "erc when"@en ;
+  skos:definition "String-literal values conforming to ISO 8601 or the Extended Date/Time Format Specification (EDTF) are used in that order. If a date is not supplied, then use erc:when '(:unkn) unknown'" ;
+  skos:scopeNote "This is drawn from dcterms:date." ;
+  .
+
+erc:where a owl:AnnotationProperty ;
+  skos:prefLabel "erc where"@en ;
+  skos:definition "The value is drawn from dc:identifier, which must be present." ;
+  skos:scopeNote "this is the permalink to a digital resource." ;
+  .
+
+erc:who a owl:AnnotationProperty ;
+  skos:prefLabel "erc who"@en ;
+  skos:definition "who 'told' it (from DC Creator, Contributor, and Publisher)" ;
+  skos:scopeNote "This is derived from the dc:creator, then dcterms:contributor, and finally dcterms:publisher if neither of the previous exist" ; 
+  .
+
+fn:collection a owl:AnnotationProperty ;
+  skos:prefLabel "collection"@en ;
+  skos:definition "Returns a sequence of items identified by a collection URI; or a default collection if no URI is supplied." ;
+  skos:scopeNote """collection() as item()*
+collection(xs:string?) as item()* """ ;
+  rdfs:comment """
+Local usage also specifies the following:
+fn:collection [ "http://lib.uchicago.edu/mlc" | "cailla" | "dma" | "mcmca" | "http://lib.uchicago.edu/chopin" | … ]
+The element fn:collection is required for UChicagoNode in order to distinguish among collections in addition to the named graph into which the RDF triples are loaded. A named graph may be thought of as the label on an envelope or a box into which we put the triples. If we remove the triples from the envelope or the box, we do not know to which collection the triples belong. Therefore, we need to label them. In general, fn:collection will mimic the named graph. So, for example, triples which will be loaded into the named graph http://lib.uchicago.edu/mlc for the Mesoamerican Languages Collection will include the element fn:collection "http://lib.uchicago.edu/mlc". However, in the particular case of the Mesoamerican Languages Collection (MLC), one will also need to distinguish the source of the metadata, whether CAILLA, DMA, or MCMCA, hence some of the examples of fn:collection element values in the above. In the case of MLC, the fn:collection element will repeat, for example:
+fn:collection "http://lib.uchicago.edu/mlc"
+fn:collection "cailla"
+fn:collection is one of the XPath query functions; no other standard seems to define an element for collection in the sense in which it is being used here. Since documents may belong to more than one fn:collection, applying fn:collection more than once to an ore:Aggregation in UChicagoNode is not anomalous.
+""" ;
+  .
+
+lexvo:iso639P3PCode a owl:AnnotationProperty ;
+  skos:prefLabel "language code"@en ;
+  skos:definition "Shows a relationship to a comprehensive coverage of a language" ;
+  skos:scopeNote "Local practice is to use this property to link a language code to a particular way the language is used in the ProvidedCHO." ;
+  .
+
+olac:discourseType a owl:AnnotationProperty ;
+  rdfs:label "olac:discourse-type"  ;
+  skos:prefLabel "Discourse Type"@en ;
+  skos:definition "Provides a controlled vocabulary for identifying approximately ten discourse types. It is used with Type to identify the genre of a language resource (particularly a primary text). It may also be used with Subject to identify a work as being about a particular genre." ;
+  rdfs:isDefinedBy <http://www.language-archives.org/OLAC/1.1/olac-discourse-type.xsd> ;
+  dcam:rangeIncludes dc:type, dc:subject ;
+  .
+
+olac:linguisticType a owl:AnnotationProperty ;
+  rdfs:label "olac:linguistic-type" ;
+  skos:prefLabel "Linguistic Data Type"@en ;
+  skos:definition "Provides a broad classification of the nature of the resource from a linguistic point of view (namely, as a lexicon, a primary text, or a language description)." ;
+  rdfs:isDefinedBy <http://www.language-archives.org/OLAC/1.1/olac-linguistic-type.xsd> ;
+  dcam:rangeIncludes dc:type ;
+  .
+
+ore:describes
+  a rdf:Property, owl:ObjectProperty ;
+  rdfs:label "Describes" ;
+  skos:prefLabel "describes"@en ;
+  rdfs:comment "This relationship asserts that the subject (a Resource Map) describes the object (an Aggregation)." ;
+  skos:defines "This relationship asserts that the subject (a Resource Map) describes the object (an Aggregation)." ;
+  rdfs:domain ore:ResourceMap ;
+  rdfs:isDefinedBy <http://www.openarchives.org/ore/terms/> ;
+  rdfs:range ore:Aggregation ;
+  owl:inverseOf ore:isDescribedBy ;
+  .
+
+ore:isDescribedBy
+  a rdf:Property , owl:ObjectProperty ;
+  rdfs:label "Is Described By" ;
+  skos:prefLabel "is described by"@en ;
+  rdfs:comment "The inverse relationship of ore:describes, in this case the object of the relationship is the Resource Map and the subject is the Aggregation which it describes." ;
+  skos:definition "The inverse relationship of ore:describes, in this case the object of the relationship is the Resource Map and the subject is the Aggregation which it describes." ;
+  rdfs:domain ore:Aggregation ;
+  rdfs:isDefinedBy <http://www.openarchives.org/ore/terms/> ;
+  rdfs:range ore:ResourceMap ;
+  owl:inverseOf ore:describes ;
+  .
+
+ore:proxyFor
+  a rdf:Property , owl:ObjectProperty ;
+  rdfs:label "Proxy For" ;
+  skos:prefLabel "proxy for"@en ;
+  rdfs:comment "Proxy objects are used to represent a Resource as it is aggregated in a particular Aggregation. The ore:proxyFor relationship is used to link the proxy to the Aggregated Resource it is a proxy for. The subject of the relationship is a Proxy object, and the object of the relationship is the Aggregated Resource." ;
+  skos:describes "Proxy objects are used to represent a Resource as it is aggregated in a particular Aggregation. The ore:proxyFor relationship is used to link the proxy to the Aggregated Resource it is a proxy for. The subject of the relationship is a Proxy object, and the object of the relationship is the Aggregated Resource." ;
+  rdfs:domain ore:Proxy ;
+  rdfs:isDefinedBy <http://www.openarchives.org/ore/terms/> ;
+  rdfs:range ore:AggregatedResource ;
+  .
+
+ore:proxyIn
+  a rdf:Property , owl:ObjectProperty ;
+  rdfs:label "Proxy In" ;
+  skos:prefLabel "proxy in"@en ;
+  rdfs:comment "Proxy objects must link to the Aggregation in which the resource being proxied is aggregated. The ore:proxyIn relationship is used for this purpose. The subject of the relationship is a Proxy object, and the object of the relationship is the Aggregation." ;
+  skos:definition "Proxy objects must link to the Aggregation in which the resource being proxied is aggregated. The ore:proxyIn relationship is used for this purpose. The subject of the relationship is a Proxy object, and the object of the relationship is the Aggregation." ;
+  rdfs:domain ore:Proxy ;
+  rdfs:isDefinedBy <http://www.openarchives.org/ore/terms/> ;
+  rdfs:range ore:Aggregation ;
+  .
+
+premis:fixity a owl:AnnotationProperty ;
+  skos:prefLabel "has fixity"@en ;
+  dcam:rangeIncludes premis:Fixity ;
+  dcam:domainIncludes ( edm:WebResource , premis:Bitstream , premis:File ) ;
+  .
+
+premis:originalName a owl:AnnotationProperty ;
+  skos:prefLabel "has original name"@en ;
+  dcam:domainIncludes ( edm:WebResource , premis:File , premis:IntellectualEntity , premis:Representation ) ;
+  dcam:rangeIncludes rdfs:Literal ;
+  .
+
+premis:size a owl:AnnotationProperty ;
+  skos:prefLabel "has size"@en ;
+  dcam:domainIncludes ( edm:WebResource , premis:Bitstream , premis:File ) ;
+  dcam:rangeIncludes xsd:nonNegativeInteger ;
+  .
+
+skos:altLabel
+  a
+    rdf:Property ,
+    owl:AnnotationProperty
+    ;
+  rdfs:subPropertyOf rdfs:label ;
+  rdfs:label "alternative label"@en ;
+  skos:prefLabel "alternative label"@en ;
+  rdfs:comment
+    "The range of skos:altLabel is the class of RDF plain literals."@en ,
+    "skos:prefLabel, skos:altLabel and skos:hiddenLabel are pairwise disjoint properties."@en
+    ;
+  rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
+  skos:definition "An alternative lexical label for a resource."@en ;
+  skos:example "Acronyms, abbreviations, spelling variants, and irregular plural/singular forms may be included among the alternative labels for a concept. Mis-spelled terms are normally included as hidden labels (see skos:hiddenLabel)."@en ;
+  .
+
+skos:prefLabel
+  a
+    rdf:Property ,
+    owl:AnnotationProperty
+    ;
+  rdfs:subPropertyOf rdfs:label ;
+  rdfs:label "preferred label"@en ;
+  skos:prefLabel "preferred label"@en ;
+  rdfs:comment
+    "A resource has no more than one value of skos:prefLabel per language tag, and no more than one value of skos:prefLabel without language tag."@en ,
+    "The range of skos:prefLabel is the class of RDF plain literals."@en ,
+    """skos:prefLabel, skos:altLabel and skos:hiddenLabel are pairwise
+      disjoint properties."""@en
+    ;
+  rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
+  skos:definition "The preferred lexical label for a resource, in a given language."@en ;
+  .
+
+skos:definition
+  a
+    rdf:Property ,
+    owl:AnnotationProperty
+    ;
+  rdfs:subPropertyOf skos:note ;
+  rdfs:label "definition"@en ;
+  skso:prefLabel "definition"@en ;
+  rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
+  skos:definition "A statement or formal explanation of the meaning of a concept."@en ;
+  .
+
+skos:skopeNote
+  a
+    rdf:Property ,
+    owl:AnnotationProperty
+    ;
+  rdfs:subPropertyOf skos:note ;
+  rdfs:label "scope note"@en ;
+  skos:prefLabel "scope note"@en ;
+  rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
+  skos:definition "A note that helps to clarify the meaning and/or the use of a concept."@en ;
+  .
+
+skos:note
+  a
+    rdf:Property ,
+    owl:AnnotationProperty
+    ;
+  rdfs:label "note"@en ;
+  skos:prefLabel "note"@en ;
+  rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
+  skos:definition "A general note, for any purpose."@en ;
+  skos:scopeNote "This property may be used directly, or as a super-property for more specific note types."@en ;
+  .
+
+  uchicago:agent a owl:ObjectProperty .
+  uchicago:language a owl:AnnotationProperty .
+  uchicago:languageRole a owl:AnnotationProperty .
+  uchicago:relator a owl:AnnotationProperty .
+
