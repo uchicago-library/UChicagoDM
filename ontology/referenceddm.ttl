@@ -1,6 +1,7 @@
 @prefix bf: <http://id.loc.gov/ontologies/bibframe/> .
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
 @prefix dcam: <http://purl.org/dc/dcam/> .
+@prefix dcmi: <http://purl.org/dc/dcmitype/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix edm: <http://www.europeana.eu/schemas/edm/> .
 @prefix erc: <https://www.dublincore.org/groups/kernel/spec/> .
@@ -99,6 +100,14 @@ bf:place
   skos:prefLabel "place"@en ;
   .
 
+dcam:domainIncludes
+  a owl:AnnotationProperty ;
+  rdfs:label "Domain Includes"@en ;
+  rdfs:comment "A suggested class for subjects of this property." ;
+  skos:definition "A suggested class for subjects of this property."@en ;
+  skos:prefLabel "domain includes"@en ;
+  .
+
 dcam:memberOf
   a owl:AnnotationProperty ;
   rdfs:label "Member Of" ;
@@ -106,6 +115,14 @@ dcam:memberOf
   dcam:rangeIncludes dcam:VocabularyEncodingScheme ;
   skos:definition "A relationship between a resource and a vocabulary encoding scheme which indicates that the resource is a member of a set." ;
   skos:prefLabel "member of"@en ;
+  .
+
+dcam:rangeIncludes
+  a owl:AnnotationProperty ;
+  rdfs:label "Range Includes"@en ;
+  rdfs:comment "A suggested class for values of this property." ;
+  skos:definition "A suggested class for values of this property."@en ;
+  skos:prefLabel "range includes"@en ;
   .
 
 dc:description
@@ -173,10 +190,21 @@ dc:type
 
 dcterms:FileFormat
   a owl:Class ;
+  rdfs:subClassOf dcterms:MediaType ;
+  skos:definition "A digital resource Format"@en ;
+  skos:prefLabel "File Format"@en ;
+  .
+
+dcterms:MediaType
+  a owl:Class ;
+  skos:definition "A file format or physical medium"@en ;
+  skos:prefLabel "Media Type"@en ;
   .
 
 dcterms:RightsStatement
   a owl:Class ;
+  skos:definition "A statement about the intellectual property rights (IPR) held in or over a resource, a legal document giving official permission to do something with a resource, or a statement about access rights."@en ;
+  skos:prefLabel "Rights Statement"@en ;
   .
 
 dcterms:accessRights
@@ -346,6 +374,24 @@ dcterms:identifier
   skos:scopeNote "Recommended practice is to identify the resource by means of a string conforming to an identification system. Examples include International Standard Book Number (ISBN), Digital Object Identifier (DOI), and Uniform Resource Name (URN).  Persistent identifiers should be provided as HTTP URIs."@en ;
   .
 
+dcterms:isFormatOf
+  a
+    rdf:Property ,
+    owl:AnnotationProperty
+    ;
+  rdfs:subPropertyOf
+    dc:relation ,
+    dcterms:relation
+    ;
+  rdfs:label "Is Format Of"@en ;
+  rdfs:comment "A pre-existing related resource that is substantially the same as the described resource, but in another format."@en ;
+  dcterms:description "This property is intended to be used with non-literal values. This property is an inverse property of Has Format."@en ;
+  dcterms:issued "2000-07-11"^^xsd:date ;
+  rdfs:isDefinedBy <http://purl.org/dc/terms/> ;
+  skos:definition "A pre-existing related resource that is substantially the same as the described resource, but in another format."@en ;
+  skos:prefLabel "is format of"@en ;
+  .
+
 dcterms:isPartOf
   a
     rdf:Property ,
@@ -381,7 +427,7 @@ dcterms:issued
   dcterms:issued "2000-07-11"^^xsd:date ;
   rdfs:isDefinedBy <http://purl.org/dc/terms/> ;
   rdfs:range rdfs:Literal ;
-  skos:description "Date of formal issuance of the resource."@en ;
+  skos:definition "Date of formal issuance of the resource."@en ;
   skos:prefLabel "date issued"@en ;
   skos:scopeNote "Recommended practice is to describe the date, date/time, or period of time as recommended for the property Date, of which this is a subproperty."@en ;
   .
@@ -515,22 +561,58 @@ dcterms:type
 
 gvo:AdminPlaceConcept
   a owl:Class ;
+  rdfs:subClassOf gvo:Subject ;
+  skos:definition "Place defined by administrative boundaries and conditions, including inhabited places, nations, and empires. Used in TGN only."@en ;
+  skos:example "Burgundy region in France (TGN)" ;
+  skos:prefLabel "Administrative Place Concept"@en ;
   .
 
 gvo:Subject
   a owl:Class ;
+  skos:definition "Node in a GVP vocabulary hierarchy."@en ;
+  skos:editorialNote "Implemented as skos:Concept or iso:ThesaurusArray and skos:Collection"@en ;
+  skos:prefLabel "Subject"@en ;
+  skos:scopeNote "May be Facet, GuideTerm, Hierarchy, Concept, AdminPlaceConcept, PhysPlaceConcept, PhysAdminPlaceConcept, or ObsoleteSubject."@en ;
   .
 
 edm:Agent
   a owl:Class ;
+  rdfs:label "Agent"@en ;
+  owl:equivalentClass <http://www.cidoc-crm.org/rdfs/cidoc-crm#E39_Actor> ;
+  skos:definition """This class comprises people, either individually or in groups, who have the
+potential to perform intentional actions for which they can be held responsible.""" ;
+  skos:example "Leonardo da Vinci, the British Museum, W3C" ;
+  skos:prefLabel "Agent"@en ;
+  skos:scopeNote "Rationale: This class is a domain of edm:wasPresentAt" ;
+  .
+
+edm:InformationResource
+  a owl:Class ;
+  rdfs:label "Information Resource"@en ;
+  skos:definition "An information resource is a resource whose essential characteristics can be conveyed in a single message. It can be associated with a URI, it can have a representation, for example: a text is an InformationResource."@en ;
+  skos:prefLabel "Information Resource"@en ;
   .
 
 edm:ProvidedCHO
   a owl:Class ;
+  rdfs:subClassOf [
+    a owl:Restriction ;
+    owl:onProperty [
+      owl:inverseOf edm:aggregatedCHO ;
+    ] ;
+    owl:cardinality "1"^^xsd:nonNegativeInteger ;
+  ] ;
+  rdfs:label "Provided CHO"@en ;
+  skos:definition "This class comprises the Cultural Heritage objects that Europeana collects descriptions about."@en ;
+  skos:prefLabel "Provided CHO"@en ;
   .
 
 edm:WebResource
   a owl:Class ;
+  rdfs:subClassOf edm:InformationResource ;
+  rdfs:label "Web Resource"@en ;
+  skos:definition "Information Resources that have at least one Web Representation and at least a URI."@en ;
+  skos:prefLabel "Web Resource"@en ;
   .
 
 edm:aggregatedCHO
@@ -658,18 +740,102 @@ olac:linguisticType
 
 premis:Bitstream
   a owl:Class ;
+  rdfs:subClassOf premis:Object ;
+  owl:disjointWith
+    premis:File ,
+    premis:IntellectualEntity ,
+    premis:Representation
+    ;
+  skos:definition "Contiguous or non-contiguous data within a file that has meaningful properties for preservation purposes."@en ;
+  skos:prefLabel "Bitstream"@en ;
   .
 
 premis:File
   a owl:Class ;
+  rdfs:subClassOf
+    premis:Object ,
+    [
+      a owl:Class ;
+      owl:intersectionOf (
+        [
+          a owl:Restriction ;
+          owl:onProperty premis:compositionLevel ;
+          owl:minCardinality "0"^^xsd:nonNegativeInteger ;
+        ]
+      ) ;
+    ]
+    ;
+  owl:disjoinWith
+    premis:Bitstream ,
+    premis:IntellectualEntity ,
+    premis:Representation
+    ;
+  skos:definition "Named and ordered sequence of bytes that is known to an operating system."@en ;
+  skos:prefLabel "File"@en ;
   .
 
 premis:IntellectualEntity
   a owl:Class ;
+  rdfs:subClassOf premis:Object ;
+  owl:disjointWith
+    premis:Bitstream ,
+    premis:File ,
+    premis:Representation
+    ;
+  skos:definition "	A set of content that is considered a single intellectual unit for purposes of management and description: for example, a particular book, map, photograph, database, or piece of hardware or software. An Intellectual Entity can include other Intellectual Entities; for example, a web site can include a web page; a web page can include an image. An Intellectual Entity may have one or more digital representations. An Intellectual Entity may also describe an environment, defined as technology supporting a digital object in some way (e.g. by rendering or executing it). Environments can consist of software, hardware, or a combination of both."@en ;
+  skos:prefLabel "Intellectual Entity"@en ;
+  .
+
+premis:Object
+  a owl:Class ;
+  rdfs:subClassOf [
+    a owl:Class ;
+    owl:intersectionOf (
+      [
+        a owl:Restriction ;
+        owl:onProperty premis:dependency ;
+        owl:minCardinality "0"^^xsd:nonNegativeInteger ;
+      ]
+      [
+        a owl:Restriction ;
+        owl:onProperty premis:policy ;
+        owl:minCardinality "0"^^xsd:nonNegativeInteger ;
+      ]
+      [
+        a owl:Restriction ;
+        owl:onProperty premis:rightsStatus ;
+        owl:minCardinality "0"^^xsd:nonNegativeInteger ;
+      ]
+    ) ;
+  ] ;
+  skos:definition "Discrete unit of information subject to digital preservation. Subclasses of Object are Intellectual Entity, Representation, File and Bitstream."@en ;
+  skos:prefLabel "Object"@en ;
   .
 
 premis:Representation
   a owl:Class ;
+  rdfs:subClassOf premis:Object ;
+  owl:disjointWith
+    premis:Bitstream ,
+    premis:File ,
+    premis:IntellectualEntity
+    ;
+  skos:definition "	Digital or physical Object instantiating or embodying an Intellectual Entity. A digital representation is the set of stored digital files and structural metadata needed to provide a complete and reasonable rendition of the Intellectual Entity. A physical representation is an item such as a manuscript, video cassette, or printed document."@en ;
+  skos:prefLabel "Representation"@en ;
+  .
+
+premis:compositionLevel
+  a owl:AnnotationProperty ;
+  dcam:domainIncludes premis:File ;
+  dcam:rangeIncludes xsd:nonNegativeInteger ;
+  skos:prefLabel "has composition level"@en ;
+  .
+
+premis:dependency
+  a owl:AnnotationProperty ;
+  dcam:domainIncludes premis:Object ;
+  dcam:rangeIncludes premis:Dependency ;
+  skos:prefLabel "has dependency"@en ;
   .
 
 premis:fixity
@@ -701,6 +867,19 @@ premis:originalName
   skos:prefLabel "has original name"@en ;
   .
 
+premis:policy
+  a owl:AnnotationProperty ;
+  dcam:domainIncludes premis:Object ;
+  dcam:rangeIncludes premis:PreservationPolicy ;
+  skos:prefLabel "policy"@en ;
+  .
+
+premis:rightsStatus
+  a owl:AnnotationProperty ;
+  dcam:domainIncludes premis:Object ;
+  skos:prefLabel "has rights status"@en ;
+  .
+
 premis:size
   a owl:AnnotationProperty ;
   dcam:domainIncludes [
@@ -717,14 +896,21 @@ premis:size
 
 ore:Aggregation
   a owl:Class ;
+  rdfs:subClassOf dcmi:Collection ;
+  skos:definition "A set of related resources (Aggregated Resources), grouped together such that the set can be treated as a single resource. This is the entity described within the ORE interoperability framework by a Resource Map."@en ;
+  skos:prefLabel "Aggregation"@en ;
   .
 
 ore:Proxy
   a owl:Class ;
+  skos:definition "A Proxy represents an Aggregated Resource as it exists in a specific Aggregation. All assertions made about an entity are globally true, not only within the context of the Aggregation. As such, in order to make assertions which are only true of a resource as it exists in an Aggregation, a Proxy object is required. For example, one might want to cite an article as it appears in a specific journal, or assign aggregation-specific metadata to a Resource."@en ;
+  skos:prefLabel "Proxy"@en ;
   .
 
 ore:ResourceMap
   a owl:Class ;
+  skos:definition "A description of an Aggregation according to the OAI-ORE data model. Resource Maps are serialised to a machine readable format according to the implementation guidelines."@en ;
+  skos:prefLabel "Resource Map"@en ;
   .
 
 ore:describes
@@ -738,7 +924,7 @@ ore:describes
   rdfs:isDefinedBy <http://www.openarchives.org/ore/terms/> ;
   rdfs:range ore:Aggregation ;
   owl:inverseOf ore:isDescribedBy ;
-  skos:defines "This relationship asserts that the subject (a Resource Map) describes the object (an Aggregation)." ;
+  skos:definition "This relationship asserts that the subject (a Resource Map) describes the object (an Aggregation)." ;
   skos:prefLabel "describes"@en ;
   .
 
@@ -767,7 +953,7 @@ ore:proxyFor
   rdfs:domain ore:Proxy ;
   rdfs:isDefinedBy <http://www.openarchives.org/ore/terms/> ;
   rdfs:range ore:AggregatedResource ;
-  skos:describes "Proxy objects are used to represent a Resource as it is aggregated in a particular Aggregation. The ore:proxyFor relationship is used to link the proxy to the Aggregated Resource it is a proxy for. The subject of the relationship is a Proxy object, and the object of the relationship is the Aggregated Resource." ;
+  skos:definition "Proxy objects are used to represent a Resource as it is aggregated in a particular Aggregation. The ore:proxyFor relationship is used to link the proxy to the Aggregated Resource it is a proxy for. The subject of the relationship is a Proxy object, and the object of the relationship is the Aggregated Resource." ;
   skos:prefLabel "proxy for"@en ;
   .
 
@@ -812,6 +998,30 @@ skos:definition
   rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
   skos:definition "A statement or formal explanation of the meaning of a concept."@en ;
   skos:prefLabel "definition"@en ;
+  .
+
+skos:editorialNote
+  a
+    rdf:Property ,
+    owl:AnnotationProperty
+    ;
+  rdfs:subPropertyOf skos:note ;
+  rdfs:label "editorial note"@en ;
+  rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
+  skos:definition "A note for an editor, translator or maintainer of the vocabulary."@en ;
+  skos:prefLabel "editoral note"@en ;
+  .
+
+skos:example
+  a
+    rdf:Property ,
+    owl:AnnotationProperty
+    ;
+  rdfs:subPropertyOf skos:note ;
+  rdfs:label "example"@en ;
+  rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
+  skos:definition "An example of the use of a concept."@en ;
+  skos:prefLabel "example"@en ;
   .
 
 skos:note
@@ -874,6 +1084,8 @@ collection(xs:string?) as item()* """ ;
 
 <https://id.loc.gov/vocabulary/preservation/cryptographicHashFunctions/sha512>
   a owl:Class ;
+  skos:definition "The Hash value in sha512" ;
+  skos:prefLabel "Sha512 Hash" ;
   .
 
 erc:what
