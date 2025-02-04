@@ -1,0 +1,97 @@
+PREFIX lexvo: <https://www.iso.org/standard/39534.html>
+PREFIX premis: <http://www.loc.gov/premis/rdf/v3/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX fn: <http://www.w3.org/2005/xpath-functions>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX ore: <http://www.openarchives.org/ore/terms/>
+PREFIX olac: <http://www.language-archives.org/OLAC/1.1/>
+PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+PREFIX gvo: <http://vocab.getty.edu/ontology#>
+PREFIX erc: <https://www.dublincore.org/groups/kernel/spec/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcam: <http://purl.org/dc/dcam/>
+PREFIX uchicago: <http://lib.uchicago.edu/>
+PREFIX rel: <http://id.loc.gov/vocabulary/relators/>
+PREFIX bf: <http://id.loc.gov/ontologies/bibframe/>
+PREFIX dcmi: <http://purl.org/dc/dcmitype/>
+
+
+SELECT DISTINCT ?undefinedTerm
+WHERE {
+  {
+    ?item rdf:type ?undefinedTerm .
+    FILTER NOT EXISTS {
+      ?undefinedTerm rdf:type owl:Class .
+    }
+    FILTER( ?undefinedTerm NOT IN (
+      rdf:Property,
+      owl:AnnotationProperty,
+      owl:Class,
+      owl:DatatypeProperty,
+      owl:ObjectProperty,
+      owl:Restriction,
+      sh:PrefixDeclaration
+      )
+    )
+  } UNION
+  {
+    ?item ?undefinedTerm ?o .
+    FILTER NOT EXISTS {
+      ?undefinedTerm rdf:type ?someType .
+    }
+    FILTER( ?undefinedTerm NOT IN (
+      rdf:first,
+      rdf:rest,
+      rdf:type,
+      rdfs:comment,
+      rdfs:domain,
+      rdfs:isDefinedBy,
+      rdfs:label,
+      rdfs:range,
+      rdfs:seeAlso,
+      rdfs:subClassOf,
+      rdfs:subPropertyOf,
+      owl:cardinality,
+      owl:disjoinWith,
+      owl:disjointWith,
+      owl:equivalentClass,
+      owl:equivalentProperty,
+      owl:intersectionOf,
+      owl:inverseOf,
+      owl:minCardinality,
+      owl:onProperty,
+      owl:oneOf,
+      owl:someValuesFrom,
+      owl:unionOf,
+      sh:namespace,
+      sh:prefix
+      )
+    )
+  } UNION 
+  {
+    ?item ?property ?undefinedTerm .
+    VALUES ?property {
+      owl:onProperty
+      sh:path
+      owl:inverseOf
+    }
+    filter(!isBlank(?undefinedTerm))
+    FILTER NOT EXISTS {
+      ?undefinedTerm rdf:type ?someType .
+    }
+  } UNION
+  {
+    ?item sh:class ?undefinedTerm .
+    FILTER NOT EXISTS {
+      ?undefinedTerm rdf:type owl:Class .
+    }
+    #FILTER( ?undefinedTerm NOT IN (
+    #))
+  }
+}
+ORDER BY ?undefinedTerm
