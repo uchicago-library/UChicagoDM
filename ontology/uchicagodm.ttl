@@ -26,7 +26,7 @@ uchicago:LanguageFunction
     owl:intersectionOf (
       [
         a owl:Restriction ;
-        rdfs:comment "the values of this string need to belong to the ISO-639 list of language codes." ;
+        rdfs:comment "This is an illustrative axiom to show how these things should be used, but is not preferable OWL." ;
         owl:onProperty uchicago:languageRole ;
         owl:oneOf (
           "Subject"
@@ -36,14 +36,14 @@ uchicago:LanguageFunction
       ]
       [
         a owl:Restriction ;
-        rdfs:comment "the values of this string need to belong to the ISO-639 list of language codes." ;
+        rdfs:comment "The values of this string need to belong to the ISO-639 list of language codes." ;
         owl:onProperty lexvo:iso639P3PCode ;
         owl:someValuesFrom xsd:string ;
       ]
     ) ;
   ] ;
-  skos:definition "describes the function a language has in the resource. For example, is the language the subject of the discussion? or the language in which the discussion was connducted?"@en ;
-  skos:prefLabel "Language Founction"@en ;
+  skos:definition "Describes the function a language has in the resource. For example, is the language the subject of the discussion? or the language in which the discussion was conducted."@en ;
+  skos:prefLabel "Language Function"@en ;
   .
 
 uchicago:agent
@@ -57,20 +57,13 @@ uchicago:agent
 
 uchicago:language
   a owl:AnnotationProperty ;
-  skos:definition "" ;
+  dcam:rangeIncludes uchicago:LanguageFunction ;
+  skos:definition "Provides a link to a language function object that contains the information about what language is the subject of discussion or used by the subject, and what language is the primary language used in investigation."@en ;
   skos:prefLabel "language"@en ;
   .
 
 uchicago:languageRole
   a owl:AnnotationProperty ;
-  dcam:rangeIncludes [
-    a owl:Class ;
-    owl:unionOf (
-      "Prmary"
-      "Subject"
-      "Both"
-    ) ;
-  ] ;
   skos:definition "The role the language has in the " ;
   skos:prefLabel "language role"@en ;
   .
@@ -80,5 +73,9 @@ uchicago:relator
   rdfs:seeAlso bf:role ;
   skos:definition "Used to describe the role or contribution type that an agent had in the creation of a resource." ;
   skos:prefLabel "relator"@en ;
+  .
+
+xsd:string
+  a rdfs:Datatype ;
   .
 
