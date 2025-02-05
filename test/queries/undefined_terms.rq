@@ -24,22 +24,37 @@ PREFIX dcmi: <http://purl.org/dc/dcmitype/>
 SELECT DISTINCT ?undefinedTerm
 WHERE {
   {
+    # ############################################################
+    # Find all of the Classes for the named individuals and make
+    # sure that the class is defined in the ontology.
+    # This ignores owl, rdf, and shacl classes.
+    # ############################################################
     ?item rdf:type ?undefinedTerm .
     FILTER NOT EXISTS {
       ?undefinedTerm rdf:type owl:Class .
     }
     FILTER( ?undefinedTerm NOT IN (
-      rdf:Property,
       owl:AnnotationProperty,
       owl:Class,
       owl:DatatypeProperty,
       owl:ObjectProperty,
       owl:Restriction,
-      sh:PrefixDeclaration
+      rdf:Property,
+      rdfs:Datatype,
+      sh:PrefixDeclaration,
+      sh:NodeShape,
+      sh:SPARQLConstraint
       )
     )
+
+    BIND(str(?undefinedTerm) AS ?undefinedStr)
   } UNION
   {
+    # ############################################################
+    # Find all of the predicates and make sure that they are
+    # defined as some class. This is also ignoring the rdfs, rdf,
+    # owl, and shacl properties
+    # ############################################################
     ?item ?undefinedTerm ?o .
     FILTER NOT EXISTS {
       ?undefinedTerm rdf:type ?someType .
@@ -68,12 +83,41 @@ WHERE {
       owl:oneOf,
       owl:someValuesFrom,
       owl:unionOf,
+      sh:class,
+      sh:datatype,
+      sh:declare,
+      sh:equals,
+      sh:hasValue,
+      sh:in,
+      sh:maxCount,
+      sh:maxLength,
+      sh:message,
+      sh:minCount,
+      sh:minLength,
+      sh:name,
       sh:namespace,
-      sh:prefix
+      sh:node,
+      sh:nodeKind,
+      sh:or,
+      sh:path,
+      sh:pattern,
+      sh:prefix,
+      sh:prefixes,
+      sh:property,
+      sh:select,
+      sh:sparql,
+      sh:targetClass,
+      sh:xone
       )
     )
+
   } UNION 
   {
+    # ############################################################
+    # Find all of the properties that are referenced by the model
+    # and make sure they have definitions.
+    # ignores rdf type and rdf value
+    # ############################################################
     ?item ?property ?undefinedTerm .
     VALUES ?property {
       owl:onProperty
@@ -84,14 +128,21 @@ WHERE {
     FILTER NOT EXISTS {
       ?undefinedTerm rdf:type ?someType .
     }
+    FILTER (?undefinedTerm NOT IN (
+      rdf:type,
+      rdf:value
+    ))
+
   } UNION
   {
+    # ############################################################
+    # Find all of the classes referenced by sh:class and make sure
+    # that they have a definition.
+    # ############################################################
     ?item sh:class ?undefinedTerm .
     FILTER NOT EXISTS {
       ?undefinedTerm rdf:type owl:Class .
     }
-    #FILTER( ?undefinedTerm NOT IN (
-    #))
   }
 }
 ORDER BY ?undefinedTerm
