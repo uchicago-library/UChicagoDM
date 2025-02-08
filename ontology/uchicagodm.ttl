@@ -6,7 +6,7 @@
 @prefix erc: <https://www.dublincore.org/groups/kernel/spec/> .
 @prefix fn: <http://www.w3.org/2005/xpath-functions> .
 @prefix gvo: <http://vocab.getty.edu/ontology#> .
-@prefix lexvo: <https://www.iso.org/standard/39534.html> .
+@prefix lexvo: <https://www.iso.org/standard/39534.html#> .
 @prefix olac: <http://www.language-archives.org/OLAC/1.1/> .
 @prefix ore: <http://www.openarchives.org/ore/terms/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -26,17 +26,13 @@ uchicago:LanguageFunction
     owl:intersectionOf (
       [
         a owl:Restriction ;
-        rdfs:comment "This is an illustrative axiom to show how these things should be used, but is not preferable OWL." ;
+        rdfs:comment "This is an illustrative axiom to show how these things should be used, but is not preferable OWL."^^xsd:string ;
         owl:onProperty uchicago:languageRole ;
-        owl:oneOf (
-          "Subject"
-          "Primary"
-          "Both"
-        ) ;
+        owl:someValuesFrom xsd:string ;
       ]
       [
         a owl:Restriction ;
-        rdfs:comment "The values of this string need to belong to the ISO-639 list of language codes." ;
+        rdfs:comment "The values of this string need to belong to the ISO-639 list of language codes."^^xsd:string ;
         owl:onProperty lexvo:iso639P3PCode ;
         owl:someValuesFrom xsd:string ;
       ]
@@ -44,6 +40,12 @@ uchicago:LanguageFunction
   ] ;
   skos:definition "Describes the function a language has in the resource. For example, is the language the subject of the discussion? or the language in which the discussion was conducted."@en ;
   skos:prefLabel "Language Function"@en ;
+  .
+
+uchicago:Note
+  a owl:Class ;
+  skos:definition "A Note object is one that provides clarification and description of the relationship between entities and the resource and how they can be described"^^xsd:string ;
+  skos:prefLabel "Note"^^xsd:string ;
   .
 
 uchicago:agent
@@ -64,18 +66,14 @@ uchicago:language
 
 uchicago:languageRole
   a owl:AnnotationProperty ;
-  skos:definition "The role the language has in the " ;
+  skos:definition "The role the language has in the "^^xsd:string ;
   skos:prefLabel "language role"@en ;
   .
 
 uchicago:relator
   a owl:AnnotationProperty ;
   rdfs:seeAlso bf:role ;
-  skos:definition "Used to describe the role or contribution type that an agent had in the creation of a resource." ;
+  skos:definition "Used to describe the role or contribution type that an agent had in the creation of a resource."^^xsd:string ;
   skos:prefLabel "relator"@en ;
-  .
-
-xsd:string
-  a rdfs:Datatype ;
   .
 

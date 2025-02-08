@@ -7,7 +7,7 @@
 @prefix erc: <https://www.dublincore.org/groups/kernel/spec/> .
 @prefix fn: <http://www.w3.org/2005/xpath-functions> .
 @prefix gvo: <http://vocab.getty.edu/ontology#> .
-@prefix lexvo: <https://www.iso.org/standard/39534.html> .
+@prefix lexvo: <https://www.iso.org/standard/39534.html#> .
 @prefix olac: <http://www.language-archives.org/OLAC/1.1/> .
 @prefix ore: <http://www.openarchives.org/ore/terms/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -21,10 +21,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 bf:agent
-  a
-    owl:DatatypeProperty ,
-    owl:ObjectProperty
-    ;
+  a owl:ObjectProperty ;
   rdfs:label "Associated agent" ;
   rdfs:comment "Local practice is to use the bf:agent for the semantic web links; and the uchicago:agent for the person string." ;
   dcterms:modified
@@ -38,10 +35,7 @@ bf:agent
   .
 
 bf:content
-  a
-    owl:DatatypeProperty ,
-    owl:ObjectProperty
-    ;
+  a owl:ObjectProperty ;
   rdfs:label "Content type" ;
   rdfs:domain bf:Work ;
   rdfs:range rdfs:Resource ;
@@ -50,10 +44,7 @@ bf:content
   .
 
 bf:electronicLocator
-  a
-    owl:DatatypeProperty ,
-    owl:ObjectProperty
-    ;
+  a owl:ObjectProperty ;
   rdfs:label "Electronic location" ;
   rdfs:comment "Used for webResources" ;
   dcam:domainIncludes edm:WebResource ;
@@ -84,10 +75,7 @@ bf:genreForm
   .
 
 bf:place
-  a
-    owl:DatatypeProperty ,
-    owl:ObjectProperty
-    ;
+  a owl:ObjectProperty ;
   rdfs:label "Place" ;
   rdfs:comment "We are using this for of-ness. use dcterms:spatial for about-ness" ;
   dcterms:modified
@@ -123,6 +111,18 @@ dcam:rangeIncludes
   rdfs:comment "A suggested class for values of this property." ;
   skos:definition "A suggested class for values of this property."@en ;
   skos:prefLabel "range includes"@en ;
+  .
+
+dc:Subject
+  a owl:Class ;
+  skos:definition "The subject that describes what the object is about"@en ;
+  skos:prefLabel "Subject"@en ;
+  .
+
+dc:Type
+  a owl:Class ;
+  skos:definition "The type an object is." ;
+  skos:prefLabel "Class"@en ;
   .
 
 dc:description
@@ -525,6 +525,7 @@ dcterms:temporal
   dcam:rangeIncludes dcterms:PeriodOfTime ;
   dcterms:issued "2000-07-11"^^xsd:date ;
   rdfs:isDefinedBy <http://purl.org/dc/terms/> ;
+  skos:definition "Temporal characteristics of the resource."@en ;
   skos:prefLabel "temoral coverage"@en ;
   .
 
@@ -720,8 +721,8 @@ olac:discourseType
   dcam:rangeIncludes [
     a owl:Class ;
     owl:unionOf (
-      dc:type
-      dc:subject
+      dc:Type
+      dc:Subject
     ) ;
   ] ;
   rdfs:isDefinedBy olac:olac-discourse-type.xsd ;
@@ -765,7 +766,7 @@ premis:File
       ) ;
     ]
     ;
-  owl:disjoinWith
+  owl:disjointWith
     premis:Bitstream ,
     premis:IntellectualEntity ,
     premis:Representation
@@ -828,6 +829,7 @@ premis:compositionLevel
   a owl:AnnotationProperty ;
   dcam:domainIncludes premis:File ;
   dcam:rangeIncludes xsd:nonNegativeInteger ;
+  skos:definition "link to a composition level"@en ;
   skos:prefLabel "has composition level"@en ;
   .
 
@@ -835,6 +837,7 @@ premis:dependency
   a owl:AnnotationProperty ;
   dcam:domainIncludes premis:Object ;
   dcam:rangeIncludes premis:Dependency ;
+  skos:definition "Link to a Dependency: 	Relationship where one Object requires another Object to support its function, delivery, or the coherence of its content."@en ;
   skos:prefLabel "has dependency"@en ;
   .
 
@@ -849,6 +852,7 @@ premis:fixity
     ) ;
   ] ;
   dcam:rangeIncludes premis:Fixity ;
+  skos:definition "fixity provides the hash for the value and what kind of hash is used."@en ;
   skos:prefLabel "has fixity"@en ;
   .
 
@@ -864,6 +868,7 @@ premis:originalName
     ) ;
   ] ;
   dcam:rangeIncludes rdfs:Literal ;
+  skos:definition "provides an original name to better find the file or object that has been linked to"@en ;
   skos:prefLabel "has original name"@en ;
   .
 
@@ -871,12 +876,14 @@ premis:policy
   a owl:AnnotationProperty ;
   dcam:domainIncludes premis:Object ;
   dcam:rangeIncludes premis:PreservationPolicy ;
+  skos:definition "link to a policy"@en ;
   skos:prefLabel "policy"@en ;
   .
 
 premis:rightsStatus
   a owl:AnnotationProperty ;
   dcam:domainIncludes premis:Object ;
+  skos:definition "What do the rights of the object describe?"@en ;
   skos:prefLabel "has rights status"@en ;
   .
 
@@ -891,6 +898,7 @@ premis:size
     ) ;
   ] ;
   dcam:rangeIncludes xsd:nonNegativeInteger ;
+  skos:definition "provide a link to the size of the file"@en ;
   skos:prefLabel "has size"@en ;
   .
 

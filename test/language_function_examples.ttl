@@ -1,0 +1,45 @@
+@prefix bf: <http://id.loc.gov/ontologies/bibframe/> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcam: <http://purl.org/dc/dcam/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix edm: <http://www.europeana.eu/schemas/edm/> .
+@prefix erc: <https://www.dublincore.org/groups/kernel/spec/> .
+@prefix exd: <https://example.com/data/> .
+@prefix fn: <http://www.w3.org/2005/xpath-functions> .
+@prefix gvo: <http://vocab.getty.edu/ontology#> .
+@prefix lexvo: <https://www.iso.org/standard/39534.html#> .
+@prefix olac: <http://www.language-archives.org/OLAC/1.1/> .
+@prefix ore: <http://www.openarchives.org/ore/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix premis: <http://www.loc.gov/premis/rdf/v3/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rel: <http://id.loc.gov/vocabulary/relators/> .
+@prefix semops: <http://svirgilgood.github.io/semops/onto#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix uchicago: <http://lib.uchicago.edu/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+exd:_FirstLanguageTest
+  a
+    uchicago:Note ,
+    semops:InferenceTest
+    ;
+  uchicago:languageRole "Subject" ;
+  semops:expectedClass
+    uchicago:LanguageFunction ,
+    uchicago:Note ,
+    semops:InferenceTest ,
+    rdfs:Resource ,
+    owl:Thing
+    ;
+  lexvo:iso639P3PCode "eng" ;
+  .
+
+exd:_FirstProvidedCHO
+  a edm:ProvidedCHO ;
+  uchicago:language exd:_FirstLanguageTest ;
+  dcterms:title "An Exmaple CHO." ;
+  .
+

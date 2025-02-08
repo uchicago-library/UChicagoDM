@@ -25,17 +25,26 @@ ucns:AnnotationPropertyShape
   sh:closed "true"^^xsd:boolean ;
   sh:ignoredProperties (
     rdfs:subPropertyOf
+    rdfs:isDefinedBy
     rdfs:seeAlso
     rdfs:comment
+    rdfs:range
+    rdfs:domain
     rdfs:label
+    dcterms:modified
+    dcterms:issued
+    dcterms:description
+    owl:equivalentProperty
   ) ;
   sh:name "Annotation Property" ;
   sh:property
     ucns:_DcamDomainIncludesProperty ,
     ucns:_DcamRangeIncludesProperty ,
+    ucns:_OwlInverseOfProperty ,
     ucns:_PropertyRdfTypeLabelProperty ,
     ucns:_PropertySkosPrefLabelProperty ,
     ucns:_SkosDefinitionProperty ,
+    ucns:_SkosEditorialNote ,
     ucns:_SkosExampleProperty ,
     ucns:_SkosScopeNoteProperty
     ;
@@ -50,14 +59,17 @@ ucns:ClassDefinitionShape
     owl:equivalentClass
     owl:intersectionOf
     owl:unionOf
+    rdfs:isDefinedBy
     rdfs:subClassOf
     rdf:type
     rdfs:comment
     rdfs:label
     skos:prefLabel
+    skos:editorialNote
     skos:example
     skos:definition
     skos:scopeNote
+    dcterms:modified
   ) ;
   sh:name "Class Definition" ;
   sh:or (
@@ -67,6 +79,7 @@ ucns:ClassDefinitionShape
         ucns:_ClassRdfTypeProperty ,
         ucns:_ClassSkosPrefLabelProperty ,
         ucns:_SkosDefinitionProperty ,
+        ucns:_SkosEditorialNote ,
         ucns:_SkosExampleProperty ,
         ucns:_SkosScopeNoteProperty
         ;
@@ -94,9 +107,13 @@ ucns:DatatypePropertyShape
   sh:ignoredProperties (
     rdfs:subPropertyOf
     rdfs:seeAlso
+    rdfs:isDefinedBy
     rdfs:range
     rdfs:comment
     rdfs:label
+    dcterms:modified
+    dcterms:issued
+    dcterms:description
   ) ;
   sh:name "Datatype Property" ;
   sh:property
@@ -105,6 +122,7 @@ ucns:DatatypePropertyShape
     ucns:_PropertyRdfTypeLabelProperty ,
     ucns:_PropertySkosPrefLabelProperty ,
     ucns:_SkosDefinitionProperty ,
+    ucns:_SkosEditorialNote ,
     ucns:_SkosExampleProperty ,
     ucns:_SkosScopeNoteProperty
     ;
@@ -145,7 +163,7 @@ ucns:ListNodeShape
               sh:class rdfs:Datatype ;
             ]
             [
-              sh:node ucns:RestrictionClassShape ;
+              sh:class owl:Restriction ;
             ]
           ) ;
           sh:path rdf:first ;
@@ -183,14 +201,22 @@ ucns:ObjectPropertyShape
     rdfs:seeAlso
     rdfs:comment
     rdfs:label
+    rdfs:isDefinedBy
+    dcterms:modified
+    dcterms:issued
+    dcterms:description
   ) ;
   sh:name "Object Property" ;
   sh:property
     ucns:_DcamDomainIncludesProperty ,
     ucns:_DcamRangeIncludesProperty ,
+    ucns:_OwlInverseOfProperty ,
     ucns:_PropertyRdfTypeLabelProperty ,
     ucns:_PropertySkosPrefLabelProperty ,
+    ucns:_RdfsDomainProperty ,
+    ucns:_RdfsRangeProperty ,
     ucns:_SkosDefinitionProperty ,
+    ucns:_SkosEditorialNote ,
     ucns:_SkosExampleProperty ,
     ucns:_SkosScopeNoteProperty
     ;
@@ -224,7 +250,14 @@ ucns:RestrictionClassShape
 
 ucns:_ClassDisjointWithProperty
   sh:message "Disjoint with can occur on a class" ;
-  sh:node ucns:ListShape ;
+  sh:or (
+    [
+      sh:node ucns:ListShape ;
+    ]
+    [
+      sh:class owl:Class ;
+    ]
+  ) ;
   sh:path owl:disjointWith ;
   .
 
@@ -280,6 +313,22 @@ ucns:_DcamRangeIncludesProperty
   sh:path dcam:rangeIncludes ;
   .
 
+ucns:_OwlInverseOfProperty
+  sh:message "Owl Inverse of property should be the inverse of the property" ;
+  sh:or (
+    [
+      sh:class owl:ObjectProperty ;
+    ]
+    [
+      sh:class owl:AnnotationProperty ;
+    ]
+    [
+      sh:class rdf:Property ;
+    ]
+  ) ;
+  sh:path owl:inverseOf ;
+  .
+
 ucns:_PropertyRdfTypeLabelProperty
   sh:in (
     rdf:Property
@@ -290,7 +339,7 @@ ucns:_PropertyRdfTypeLabelProperty
     owl:SymmetricProperty
     owl:TransitiveProperty
   ) ;
-  sh:maxCount "2"^^xsd:integer ;
+  sh:maxCount "3"^^xsd:integer ;
   sh:message "Property types can have various property types" ;
   sh:minCount "1"^^xsd:integer ;
   sh:path rdf:type ;
@@ -310,6 +359,22 @@ ucns:_PropertySkosPrefLabelProperty
   ) ;
   sh:path skos:prefLabel ;
   sh:pattern "([a-z]+ ?)+" ;
+  .
+
+ucns:_RdfsDomainProperty
+  sh:class owl:Class ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:message "Domain should be used only carefully. Does the domain really defined by being the subject of this property?" ;
+  sh:path rdfs:domain ;
+  sh:severity sh:Info ;
+  .
+
+ucns:_RdfsRangeProperty
+  sh:class owl:Class ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:message "Range should be used only carefully. Does the range really define the object as this class?" ;
+  sh:path rdfs:range ;
+  sh:severity sh:Info ;
   .
 
 ucns:_RestcitionMinQualifiedCardinalityProperty
@@ -421,12 +486,20 @@ ucns:_RestrictionsomeValuesFromProperty
     [
       sh:node ucns:ListShape ;
     ]
+    [
+      sh:hasValue xsd:string ;
+    ]
+    [
+      sh:hasValue xsd:dateTime ;
+    ]
+    [
+      sh:hasValue xsd:decimle ;
+    ]
   ) ;
   sh:path owl:someValuesFrom ;
   .
 
 ucns:_SkosDefinitionProperty
-  sh:maxCount "1"^^xsd:integer ;
   sh:message "Every Class and property needs a definition" ;
   sh:minCount "1"^^xsd:integer ;
   sh:or (
@@ -438,6 +511,19 @@ ucns:_SkosDefinitionProperty
     ]
   ) ;
   sh:path skos:definition ;
+  .
+
+ucns:_SkosEditorialNote
+  sh:message "Classes and properties can have an editorial note to describe more details for those who are editing the ontology." ;
+  sh:or (
+    [
+      sh:datatype rdf:langString ;
+    ]
+    [
+      sh:datatype xsd:string ;
+    ]
+  ) ;
+  sh:path skos:editorialNote ;
   .
 
 ucns:_SkosExampleProperty

@@ -30,6 +30,7 @@ WHERE {
     # This ignores owl, rdf, and shacl classes.
     # ############################################################
     ?item rdf:type ?undefinedTerm .
+    FILTER(!isBlank(?undefinedTerm))
     FILTER NOT EXISTS {
       ?undefinedTerm rdf:type owl:Class .
     }
@@ -37,12 +38,14 @@ WHERE {
       owl:AnnotationProperty,
       owl:Class,
       owl:DatatypeProperty,
+      owl:NamedIndividual,
       owl:ObjectProperty,
       owl:Restriction,
       rdf:Property,
       rdfs:Datatype,
       sh:PrefixDeclaration,
       sh:NodeShape,
+      sh:ShapeNode,
       sh:SPARQLConstraint
       )
     )
@@ -59,6 +62,7 @@ WHERE {
     FILTER NOT EXISTS {
       ?undefinedTerm rdf:type ?someType .
     }
+    FILTER(!isBlank(?undefinedTerm))
     FILTER( ?undefinedTerm NOT IN (
       rdf:first,
       rdf:rest,
@@ -71,23 +75,34 @@ WHERE {
       rdfs:seeAlso,
       rdfs:subClassOf,
       rdfs:subPropertyOf,
+      owl:allValuesFrom,
       owl:cardinality,
       owl:disjoinWith,
       owl:disjointWith,
       owl:equivalentClass,
       owl:equivalentProperty,
+      owl:hasValue,
       owl:intersectionOf,
       owl:inverseOf,
+      owl:inversePath,
+      owl:maxCardinality,
+      owl:maxQualifiedCardinality,
       owl:minCardinality,
+      owl:minQualifiedCardinality,
+      owl:onClass,
       owl:onProperty,
       owl:oneOf,
+      owl:qualifiedCardinality,
       owl:someValuesFrom,
       owl:unionOf,
+      sh:ShapeNode,
       sh:class,
+      sh:closed,
       sh:datatype,
       sh:declare,
       sh:equals,
       sh:hasValue,
+      sh:ignoredProperties,
       sh:in,
       sh:maxCount,
       sh:maxLength,
@@ -98,6 +113,7 @@ WHERE {
       sh:namespace,
       sh:node,
       sh:nodeKind,
+      sh:not,
       sh:or,
       sh:path,
       sh:pattern,
@@ -105,9 +121,11 @@ WHERE {
       sh:prefixes,
       sh:property,
       sh:select,
+      sh:severity,
       sh:sparql,
       sh:targetClass,
-      sh:xone
+      sh:xone,
+      sh:zeroOrMorePath 
       )
     )
 
@@ -129,8 +147,69 @@ WHERE {
       ?undefinedTerm rdf:type ?someType .
     }
     FILTER (?undefinedTerm NOT IN (
+      rdf:first,
+      rdf:rest,
       rdf:type,
-      rdf:value
+      rdf:value,
+      rdfs:comment,
+      rdfs:domain,
+      rdfs:isDefinedBy,
+      rdfs:label,
+      rdfs:range,
+      rdfs:seeAlso,
+      rdfs:subClassOf,
+      rdfs:subPropertyOf,
+      owl:allValuesFrom,
+      owl:cardinality,
+      owl:disjoinWith,
+      owl:disjointWith,
+      owl:equivalentClass,
+      owl:equivalentProperty,
+      owl:hasValue,
+      owl:intersectionOf,
+      owl:inverseOf,
+      owl:inversePath,
+      owl:maxCardinality,
+      owl:maxQualifiedCardinality,
+      owl:minCardinality,
+      owl:minQualifiedCardinality,
+      owl:onClass,
+      owl:onProperty,
+      owl:oneOf,
+      owl:qualifiedCardinality,
+      owl:someValuesFrom,
+      owl:unionOf,
+      sh:ShapeNode,
+      sh:class,
+      sh:closed,
+      sh:datatype,
+      sh:declare,
+      sh:equals,
+      sh:hasValue,
+      sh:ignoredProperties,
+      sh:in,
+      sh:maxCount,
+      sh:maxLength,
+      sh:message,
+      sh:minCount,
+      sh:minLength,
+      sh:name,
+      sh:namespace,
+      sh:node,
+      sh:nodeKind,
+      sh:not,
+      sh:or,
+      sh:path,
+      sh:pattern,
+      sh:prefix,
+      sh:prefixes,
+      sh:property,
+      sh:select,
+      sh:severity,
+      sh:sparql,
+      sh:targetClass,
+      sh:xone,
+      sh:zeroOrMorePath 
     ))
 
   } UNION
@@ -143,6 +222,22 @@ WHERE {
     FILTER NOT EXISTS {
       ?undefinedTerm rdf:type owl:Class .
     }
+    FILTER(!isBlank(?undefinedTerm))
+    FILTER( ?undefinedTerm NOT IN (
+      owl:AnnotationProperty,
+      owl:Class,
+      owl:DatatypeProperty,
+      owl:NamedIndividual,
+      owl:ObjectProperty,
+      owl:Restriction,
+      rdf:Property,
+      rdfs:Datatype,
+      sh:PrefixDeclaration,
+      sh:NodeShape,
+      sh:ShapeNode,
+      sh:SPARQLConstraint
+      )
+    )
   }
 }
 ORDER BY ?undefinedTerm
