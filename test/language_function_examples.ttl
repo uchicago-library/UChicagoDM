@@ -40,6 +40,6 @@ exd:_FirstLanguageTest
 exd:_FirstProvidedCHO
   a edm:ProvidedCHO ;
   uchicago:language exd:_FirstLanguageTest ;
-  dcterms:title "An Exmaple CHO." ;
+  dcterms:title "An Example CHO." ;
   .
 
