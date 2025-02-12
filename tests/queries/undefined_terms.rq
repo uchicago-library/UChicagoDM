@@ -125,11 +125,11 @@ WHERE {
       sh:sparql,
       sh:targetClass,
       sh:xone,
-      sh:zeroOrMorePath 
+      sh:zeroOrMorePath
       )
     )
 
-  } UNION 
+  } UNION
   {
     # ############################################################
     # Find all of the properties that are referenced by the model
@@ -209,7 +209,7 @@ WHERE {
       sh:sparql,
       sh:targetClass,
       sh:xone,
-      sh:zeroOrMorePath 
+      sh:zeroOrMorePath
     ))
 
   } UNION

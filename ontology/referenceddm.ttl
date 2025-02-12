@@ -125,6 +125,15 @@ dc:Type
   skos:prefLabel "Class"@en ;
   .
 
+dc:contributor
+  a owl:AnnotationProperty ;
+  rdfs:label "Contributor" ;
+  skos:definition "An entity responsible for making contributions to the resource." ;
+  skos:editorialNote "	A second property with the same name as this property has been declared in the dcterms: namespace. See the Introduction to the document DCMI Metadata Terms for an explanation." ;
+  skos:prefLabel "contributor" ;
+  skos:scopeNote "The guidelines for using names of persons or organizations as creators also apply to contributors. Typically, the name of a Contributor should be used to indicate the entity." ;
+  .
+
 dc:description
   a owl:AnnotationProperty ;
   rdfs:label "Description" ;
@@ -568,6 +577,38 @@ gvo:AdminPlaceConcept
   skos:prefLabel "Administrative Place Concept"@en ;
   .
 
+gvo:PhysAdminPlaceConcept
+  a owl:Class ;
+  rdfs:subClassOf
+    gvo:Subject ,
+    skos:Concept
+    ;
+  rdfs:label "PhysAdminPlaceConcept" ;
+  rdfs:comment "Place that is both administrative and physical. Rarely used. Used in TGN only" ;
+  rdfs:isDefinedBy <http://vocab.getty.edu/ontology> ;
+  skos:definition "Place that is both administrative and physical. Rarely used. Used in TGN only" ;
+  skos:example "6003090 Kiik-Koba (TGN)" ;
+  skos:prefLabel "PhysAdminPlaceConcept"@en ;
+  skos:scopeNote """Place that is both administrative and physical. Rarely used. Used in TGN only.
+Example: 6003090 Kiik-Koba (TGN)""" ;
+  .
+
+gvo:PhysPlaceConcept
+  a owl:Class ;
+  rdfs:subClassOf
+    gvo:Subject ,
+    skos:Concept
+    ;
+  rdfs:label "PhysPlaceConcept" ;
+  rdfs:comment "Physical feature, defined by its physical characteristics on planet Earth, including mountains, rivers, and oceans. Used in TGN only" ;
+  rdfs:isDefinedBy <http://vocab.getty.edu/ontology> ;
+  skos:definition "Physical feature, defined by its physical characteristics on planet Earth, including mountains, rivers, and oceans. Used in TGN only" ;
+  skos:example "Amazon River (TGN)" ;
+  skos:prefLabel "PhysPlaceConcept"@en ;
+  skos:scopeNote """Physical feature, defined by its physical characteristics on planet Earth, including mountains, rivers, and oceans. Used in TGN only.
+Example: Amazon River (TGN)""" ;
+  .
+
 gvo:Subject
   a owl:Class ;
   skos:definition "Node in a GVP vocabulary hierarchy."@en ;
@@ -641,6 +682,19 @@ edm:dataProvider
   rdfs:range edm:Agent ;
   skos:definition "The name or identifier of the organisation who contributes data indirectly to an aggregation service (e.g. Europeana)."@en ;
   skos:prefLabel "data provider"@en ;
+  .
+
+edm:hasView
+  a owl:ObjectProperty ;
+  rdfs:subPropertyOf ore:aggregates ;
+  rdfs:label "Has View"@en ;
+  rdfs:domain ore:Aggregation ;
+  rdfs:range edm:WebResource ;
+  skos:definition """This property relates a ORE aggregation about a CHO with a web resource
+providing a view of that CHO. Examples of view are: a thumbnail, a textual
+abstract and a table of contents. The ORE aggregation may be a Europeana
+Aggregation, in which case the view is an object owned by Europeana (i.e., an instance of edm:EuropeanaObject) or an aggregation contributed by a content provider. In order to capture both these cases, the domain of edm:hasView is ore:Aggregation and its range is edm:WebResource"""@en ;
+  skos:prefLabel "has view"@en ;
   .
 
 edm:isShownAt
