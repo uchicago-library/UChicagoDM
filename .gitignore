@@ -171,6 +171,6 @@ cython_debug/
 .pypirc
 
 # ignore the serializer
-./tools/serializer/
+tools/serializer/
 # ignore tools this line should be commented out if the directory is needed for tools in source control
-./tools/
+tools/
