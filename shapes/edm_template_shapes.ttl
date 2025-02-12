@@ -294,10 +294,10 @@ ucns:_DcTitleProperty
   .
 
 ucns:_DcTypeProperty
-  rdfs:comment """The `dc:type` property does not belong to the class 
-`dcterms:DCMIType` in the RDF sense, rather, it has a `dcam` property 
-`memberOf` to show that it belongs to that class. I am not sure if I understand 
-why it was modeled this way, but that is why we are linking to a node shape, that 
+  rdfs:comment """The `dc:type` property does not belong to the class
+`dcterms:DCMIType` in the RDF sense, rather, it has a `dcam` property
+`memberOf` to show that it belongs to that class. I am not sure if I understand
+why it was modeled this way, but that is why we are linking to a node shape, that
 constrains it this way.
   """ ;
   sh:message "All term types should belong to the DCM class" ;
