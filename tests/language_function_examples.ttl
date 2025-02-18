@@ -8,6 +8,7 @@
 @prefix fn: <http://www.w3.org/2005/xpath-functions> .
 @prefix gvo: <http://vocab.getty.edu/ontology#> .
 @prefix lexvo: <https://www.iso.org/standard/39534.html#> .
+@prefix ninox: <https://svirgilgood.github.io/ninox/onto#> .
 @prefix olac: <http://www.language-archives.org/OLAC/1.1/> .
 @prefix ore: <http://www.openarchives.org/ore/terms/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -15,7 +16,6 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix rel: <http://id.loc.gov/vocabulary/relators/> .
-@prefix semops: <http://svirgilgood.github.io/semops/onto#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix uchicago: <http://lib.uchicago.edu/> .
@@ -30,16 +30,16 @@
 exd:_FirstLanguageTest
   a
     uchicago:Note ,
-    semops:InferenceTest
+    ninox:InferenceTest
     ;
   uchicago:languageRole uchicago:LanguageRole_Subject ;
   dcterms:language <http://glottolog.org/resource/languoid/id/daza1244> ;
-  semops:expectedClass
+  ninox:expectedClass
     uchicago:LanguageFunction ,
     uchicago:Note ,
-    semops:InferenceTest ,
     rdfs:Resource ,
-    owl:Thing
+    owl:Thing ,
+    ninox:InferenceTest
     ;
   .
 
