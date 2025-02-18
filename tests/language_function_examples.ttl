@@ -21,12 +21,19 @@
 @prefix uchicago: <http://lib.uchicago.edu/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
+<http://glottolog.org/resource/languoid/id/daza1244>
+  a dcterms:LinguisticSystem ;
+  rdfs:label "Daza"@en ;
+  lexvo:iso639P3PCode "dzd" ;
+  .
+
 exd:_FirstLanguageTest
   a
     uchicago:Note ,
     semops:InferenceTest
     ;
-  uchicago:languageRole "Subject" ;
+  uchicago:language <http://glottolog.org/resource/languoid/id/daza1244> ;
+  uchicago:languageRole uchicago:LanguageRole_Subject ;
   semops:expectedClass
     uchicago:LanguageFunction ,
     uchicago:Note ,
@@ -34,7 +41,6 @@ exd:_FirstLanguageTest
     rdfs:Resource ,
     owl:Thing
     ;
-  lexvo:iso639P3PCode "eng" ;
   .
 
 exd:_FirstProvidedCHO

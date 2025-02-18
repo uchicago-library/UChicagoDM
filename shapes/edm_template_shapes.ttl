@@ -18,6 +18,7 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix rel: <http://id.loc.gov/vocabulary/relators/> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix uchicago: <http://lib.uchicago.edu/> .
 @prefix ucns: <http://lib.uchicago.edu/shapes/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -31,6 +32,10 @@
     [
       sh:namespace "http://purl.org/dc/terms/" ;
       sh:prefix "dcterms" ;
+    ] ,
+    [
+      sh:namespace "http://www.w3.org/2004/02/skos/core#" ;
+      sh:prefix "skos" ;
     ]
     ;
   .
@@ -75,7 +80,7 @@ ucns:OreProxyShape
   rdfs:label "Ore Proxy Shape" ;
   rdfs:comment "An ore:Proxy is used only if one is associating a file of original descriptive metadata with the aggregation." ;
   sh:property
-    ucns:_DctermsFormatProperty ,
+    ucns:_DcFormatProperty ,
     ucns:_OreProxyForProperty ,
     ucns:_OreProxyInProperty ,
     ucns:_OreProxyTypeProperty
@@ -266,6 +271,14 @@ ucns:_DcDescriptionProperty
   sh:path dc:description ;
   .
 
+ucns:_DcFormatProperty
+  sh:hasValue "application/xml" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:name "Dc Format" ;
+  sh:path dc:format ;
+  .
+
 ucns:_DcLanguageProperty
   rdfs:comment "I have not included a SPARQL check to make sure that the language codes are part of the ISO 639 (It could be done), It could also have a constraint to enforce this on all TEXT objects." ;
   sh:datatype xsd:string ;
@@ -376,10 +389,17 @@ The Year Notation
   sh:datatype xsd:string ;
   sh:maxCount "1"^^xsd:integer ;
   sh:message "Should have a dcterms date that conforms to either ISO 8601 or EDTF" ;
-  sh:minCount "1"^^xsd:integer ;
+  sh:minCount "0"^^xsd:integer ;
   sh:name "Dcterms Date" ;
+  sh:or (
+    [
+      sh:pattern "^((\\.{2})?(\\/)?(\\-)?(\\?|~|%)?([0-9X]{4})(\\?|~|%)?((-(\\?|~|%)?([0-9]{2}|[0-9X]{2})(\\?|~|%)?)(-((\\?|~|%)?)([0-9]{2}|[0-9X]{2})(\\?|~|%)?)?(T[0-9]{2}(:[0-9]{2}(:[0-9]{2}(Z|((-|\\+)[0-9]{2}(:[0-9]{2})?))?)?)?)?)?(\\?|~|%)?(\\/)?(\\.{2})?)+$" ;
+    ]
+    [
+      sh:hasValue "(:unav)" ;
+    ]
+  ) ;
   sh:path dcterms:date ;
-  sh:pattern "^((\\.{2})?(\\/)?(\\-)?(\\?|~|%)?([0-9X]{4})(\\?|~|%)?((-(\\?|~|%)?([0-9]{2}|[0-9X]{2})(\\?|~|%)?)(-((\\?|~|%)?)([0-9]{2}|[0-9X]{2})(\\?|~|%)?)?(T[0-9]{2}(:[0-9]{2}(:[0-9]{2}(Z|((-|\\+)[0-9]{2}(:[0-9]{2})?))?)?)?)?)?(\\?|~|%)?(\\/)?(\\.{2})?)+$" ;
   .
 
 ucns:_DctermsFormatProperty
@@ -443,7 +463,6 @@ We can add a sparql constraint to a Property Shape by
 
   """ ;
   sh:message "The dcterms:type needs to be the same as the dc:type" ;
-  sh:minCount "1"^^xsd:integer ;
   sh:name "Dcterms Type" ;
   sh:path dcterms:type ;
   sh:sparql [
@@ -457,7 +476,8 @@ We can add a sparql constraint to a Property Shape by
             $PATH ?termsValue ;
         .
         FILTER NOT EXISTS {
-          ?this dc:type ?termsValue .
+          ?this dc:type ?dcmitype .
+          ?dcmitype skos:prefLabel ?termsValue .
         }
       }
     """ ;
@@ -694,11 +714,18 @@ ucns:_PremisOriginalNameProperty
   .
 
 ucns:_PremisSizeProperty
-  sh:datatype xsd:integer ;
   sh:maxCount "1"^^xsd:integer ;
   sh:message "All premise size objects take an integer as a variable." ;
   sh:minCount "1"^^xsd:integer ;
   sh:name "Premis Size Property" ;
+  sh:or (
+    [
+      sh:datatype xsd:string ;
+    ]
+    [
+      sh:datatype xsd:integer ;
+    ]
+  ) ;
   sh:path premis:size ;
   .
 

@@ -19,28 +19,60 @@
 @prefix uchicago: <http://lib.uchicago.edu/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
+uchicago:Category
+  a owl:Class ;
+  skos:definition "A category is a controlled vocabulary of terms that can be used to describe an object or item." ;
+  skos:prefLabel "Category" ;
+  skos:scopeNote "Subclass Category to create different types of controlled vocabulary terms." ;
+  .
+
 uchicago:LanguageFunction
   a owl:Class ;
   owl:equivalentClass [
     a owl:Class ;
-    owl:unionOf (
+    owl:intersectionOf (
       uchicago:Note
       [
         a owl:Restriction ;
         rdfs:comment "This is an illustrative axiom to show how these things should be used, but is not preferable OWL." ;
         owl:onProperty uchicago:languageRole ;
-        owl:someValuesFrom xsd:string ;
+        owl:someValuesFrom uchicago:LanguageRole ;
       ]
       [
         a owl:Restriction ;
         rdfs:comment "The values of this string need to belong to the ISO-639 list of language codes." ;
-        owl:onProperty lexvo:iso639P3PCode ;
-        owl:someValuesFrom xsd:string ;
+        owl:onProperty uchicago:language ;
+        owl:someValuesFrom dcterms:LinguisticSystem ;
       ]
     ) ;
   ] ;
   skos:definition "Describes the function a language has in the resource. For example, is the language the subject of the discussion? or the language in which the discussion was conducted."@en ;
   skos:prefLabel "Language Function"@en ;
+  .
+
+uchicago:LanguageRole
+  a owl:Class ;
+  rdfs:subClassOf uchicago:Category ;
+  skos:definition "Describe the way a language contributes to the final product." ;
+  skos:prefLabel "Language Role" ;
+  .
+
+uchicago:LanguageRole_Both
+  a uchicago:LanguageRole ;
+  skos:definition "Used if the language is both the primary vehicle for discussion as well as the subject of discussion." ;
+  skos:prefLabel "Both" ;
+  .
+
+uchicago:LanguageRole_Primary
+  a uchicago:LanguageRole ;
+  skos:definition "Used if the language is the primary one used to present the subject." ;
+  skos:prefLabel "Primary" ;
+  .
+
+uchicago:LanguageRole_Subject
+  a uchicago:LanguageRole ;
+  skos:definition "Used to present the Language as the subject under discussion in the resource." ;
+  skos:prefLabel "Subject" ;
   .
 
 uchicago:Note
@@ -60,7 +92,10 @@ uchicago:agent
 
 uchicago:language
   a owl:AnnotationProperty ;
-  dcam:rangeIncludes uchicago:LanguageFunction ;
+  dcam:rangeIncludes
+    uchicago:LanguageFunction ,
+    dcterms:LinguisticSystem
+    ;
   skos:definition "Provides a link to a language function object that contains the information about what language is the subject of discussion or used by the subject, and what language is the primary language used in investigation."@en ;
   skos:prefLabel "language"@en ;
   .

@@ -143,6 +143,19 @@ dc:description
   skos:scopeNote "Description may include but is not limited to: an abstract, a table of contnets a graphical representation, or a free-text account of the resource." ;
   .
 
+dc:format
+  a rdf:Property ;
+  rdfs:label "Format"@en ;
+  rdfs:comment "The file format, physical medium, or dimensions of the resource."@en ;
+  dcterms:description "Recommended practice is to use a controlled vocabulary where available. For example, for file formats one could use the list of Internet Media Types [[MIME](https://www.iana.org/assignments/media-types/media-types.xhtml)]."@en ;
+  dcterms:issued "1999-07-02"^^xsd:date ;
+  rdfs:isDefinedBy <http://purl.org/dc/elements/1.1/> ;
+  skos:definition "The file format, physical medium, or dimensions of the resource."@en ;
+  skos:editorialNote "Recommended practice is to use a controlled vocabulary where available. For example, for file formats one could use the list of Internet Media Types [[MIME](https://www.iana.org/assignments/media-types/media-types.xhtml)]."@en ;
+  skos:note "A [second property](/specifications/dublin-core/dcmi-terms/#http://purl.org/dc/terms/format) with the same name as this property has been declared in the [dcterms: namespace](http://purl.org/dc/terms/).  See the Introduction to the document [DCMI Metadata Terms](/specifications/dublin-core/dcmi-terms/) for an explanation."@en ;
+  skos:prefLabel "format"@en ;
+  .
+
 dc:identifier
   a owl:AnnotationProperty ;
   rdfs:label "Identifier" ;
@@ -202,6 +215,17 @@ dcterms:FileFormat
   rdfs:subClassOf dcterms:MediaType ;
   skos:definition "A digital resource Format"@en ;
   skos:prefLabel "File Format"@en ;
+  .
+
+dcterms:LinguisticSystem
+  a rdfs:Class ;
+  rdfs:label "Linguistic System"@en ;
+  rdfs:comment "A system of signs, symbols, sounds, gestures, or rules used in communication."@en ;
+  dcterms:description "Written, spoken, sign, and computer languages are linguistic systems."@en ;
+  rdfs:isDefinedBy <http://purl.org/dc/terms/> ;
+  skos:definition "Written, spoken, sign, and computer languages are linguistic systems."@en ;
+  skos:prefLabel "Linguistic System"@en ;
+  skos:scopeNote "A system of signs, symbols, sounds, gestures, or rules used in communication."@en ;
   .
 
 dcterms:MediaType
