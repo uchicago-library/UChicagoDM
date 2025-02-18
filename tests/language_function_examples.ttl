@@ -32,8 +32,8 @@ exd:_FirstLanguageTest
     uchicago:Note ,
     semops:InferenceTest
     ;
-  uchicago:language <http://glottolog.org/resource/languoid/id/daza1244> ;
   uchicago:languageRole uchicago:LanguageRole_Subject ;
+  dcterms:language <http://glottolog.org/resource/languoid/id/daza1244> ;
   semops:expectedClass
     uchicago:LanguageFunction ,
     uchicago:Note ,
