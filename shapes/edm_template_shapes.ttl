@@ -59,6 +59,18 @@ ucns:AggregationShape
   sh:targetClass ore:Aggregation ;
   .
 
+ucns:BfContributionNode
+  a sh:NodeShape ;
+  rdfs:label "Bibframe Contribution Shape" ;
+  sh:name "Contribution Node" ;
+  sh:property
+    ucns:_BfAgentProperty ,
+    ucns:_RelRelatorProperty ,
+    ucns:_UchicagoAgentProperty
+    ;
+  sh:targetClass bf:Contribution ;
+  .
+
 ucns:EdmWebResourceShape
   a sh:NodeShape ;
   rdfs:label "Edm Web Resource Shape" ;
@@ -110,6 +122,7 @@ ucns:ProvidedCHOShape
     ;
   sh:property
     ucns:_ArkDctermsIdentifierProperty ,
+    ucns:_BfContributionProperty ,
     ucns:_DcContributorProperty ,
     ucns:_DcLanguageProperty ,
     ucns:_DcTypeProperty ,
@@ -179,6 +192,23 @@ ucns:_ArkDctermsIdentifierProperty
   sh:name "Identifier" ;
   sh:path dcterms:identifier ;
   sh:pattern "^https:\\/\\/n2t\\.net\\/ark:61001\\/[0-9a-zA-Z]{12}(\\/file(\\.(wav|tif)))?$" ;
+  .
+
+ucns:_BfAgentProperty
+  sh:datatype xsd:string ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:message "All Contributors need a bf agent that is a string." ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:name "Bf Agent" ;
+  sh:path bf:agent ;
+  .
+
+ucns:_BfContributionProperty
+  sh:message "A contribution link should have both the relator code and the agent as a string, but also it can have a link to the term." ;
+  sh:minCount "0"^^xsd:integer ;
+  sh:name "Bf Contribution" ;
+  sh:node ucns:BfContributionNode ;
+  sh:path bf:contribution ;
   .
 
 ucns:_BfElectronicLocatorProperty
@@ -747,6 +777,15 @@ ucns:_RdfsResourceTypeProperty
   sh:path rdf:type ;
   .
 
+ucns:_RelRelatorProperty
+  rdfs:comment "These should be derived from a controlled vocabulary" ;
+  sh:datatype xsd:string ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:message "All Contributions must have a relator code" ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:path rel:relator ;
+  .
+
 ucns:_ResourceMapTypeProperty
   sh:hasValue ore:ResourceMap ;
   sh:maxCount "1"^^xsd:integer ;
@@ -765,5 +804,15 @@ ucns:_Sha512RDFValueProperty
   sh:minLength "128"^^xsd:integer ;
   sh:name "Rdf Value Sha512" ;
   sh:path rdf:value ;
+  .
+
+ucns:_UchicagoAgentProperty
+  rdfs:comment "Local practice is to use the uchicago namespace for a object property, and Bf Agent for the xsd:string." ;
+  sh:class bf:Agent ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:message "If an IRI for a person exists it should be added to the contribution." ;
+  sh:minCount "0"^^xsd:integer ;
+  sh:name "Uchicago Agent" ;
+  sh:path uchicago:agent ;
   .
 

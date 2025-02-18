@@ -20,6 +20,17 @@
 @prefix uchicago: <http://lib.uchicago.edu/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
+bf:Agent
+  a owl:Class ;
+  rdfs:label "Agent" ;
+  dcterms:modified
+    "2016-04-21 (New)" ,
+    "2016-05-13 (New subclass)"
+    ;
+  skos:definition "Entity having a role in a resource, such as a person or organization" ;
+  skos:prefLabel "Agent" ;
+  .
+
 bf:agent
   a owl:ObjectProperty ;
   rdfs:label "Associated agent" ;
@@ -41,6 +52,19 @@ bf:content
   rdfs:range rdfs:Resource ;
   skos:definition "Categorization reflecting the fundamental form of communication in which the content is expressed and the human sense through which it is intended to be perceived." ;
   skos:prefLabel "content type"@en ;
+  .
+
+bf:contribution
+  a owl:ObjectProperty ;
+  rdfs:label "Contributor and role" ;
+  rdfs:comment "Suggested use - With Work, Instance or Item" ;
+  dcterms:modified
+    "2016-04-21 (New)" ,
+    "2017-02-03 (Corrected label)"
+    ;
+  rdfs:range bf:Contribution ;
+  skos:definition "Agent and its role in relation to the resource" ;
+  skos:prefLabel "contribution" ;
   .
 
 bf:electronicLocator
@@ -86,6 +110,13 @@ bf:place
   rdfs:range rdfs:Resource ;
   skos:definition "Geographic location or place entity associated with a resource or element of description, such as the place associated with the publication, printing, distribution, issue, release or production of a resource, place of an event." ;
   skos:prefLabel "place"@en ;
+  .
+
+rel:relator
+  a owl:DatatypeProperty ;
+  dcam:domainIncludes bf:Contribution ;
+  skos:definition "relates a contribution to the type of contribution." ;
+  skos:prefLabel "relator" ;
   .
 
 lexvo:iso639P3PCode
