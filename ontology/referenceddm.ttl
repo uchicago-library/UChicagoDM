@@ -7,7 +7,7 @@
 @prefix erc: <https://www.dublincore.org/groups/kernel/spec/> .
 @prefix fn: <http://www.w3.org/2005/xpath-functions> .
 @prefix gvo: <http://vocab.getty.edu/ontology#> .
-@prefix lexvo: <https://www.iso.org/standard/39534.html#> .
+@prefix lexvo: <http://lexvo.org/ontology#> .
 @prefix olac: <http://www.language-archives.org/OLAC/1.1/> .
 @prefix ore: <http://www.openarchives.org/ore/terms/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -86,6 +86,13 @@ bf:place
   rdfs:range rdfs:Resource ;
   skos:definition "Geographic location or place entity associated with a resource or element of description, such as the place associated with the publication, printing, distribution, issue, release or production of a resource, place of an event." ;
   skos:prefLabel "place"@en ;
+  .
+
+lexvo:iso639P3PCode
+  a owl:AnnotationProperty ;
+  skos:definition "Shows a relationship to a comprehensive coverage of a language" ;
+  skos:prefLabel "language code"@en ;
+  skos:scopeNote "Local practice is to use this property to link a language code to a particular way the language is used in the ProvidedCHO." ;
   .
 
 dcam:domainIncludes
@@ -1199,12 +1206,5 @@ erc:who
   skos:definition "who 'told' it (from DC Creator, Contributor, and Publisher)" ;
   skos:prefLabel "erc who"@en ;
   skos:scopeNote "This is derived from the dc:creator, then dcterms:contributor, and finally dcterms:publisher if neither of the previous exist" ;
-  .
-
-lexvo:iso639P3PCode
-  a owl:AnnotationProperty ;
-  skos:definition "Shows a relationship to a comprehensive coverage of a language" ;
-  skos:prefLabel "language code"@en ;
-  skos:scopeNote "Local practice is to use this property to link a language code to a particular way the language is used in the ProvidedCHO." ;
   .
 
