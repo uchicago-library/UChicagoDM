@@ -219,9 +219,24 @@ WHERE {
     # Find all of the classes referenced by sh:class and make sure
     # that they have a definition.
     # ############################################################
-    ?item sh:class ?undefinedTerm .
+    #?item sh:class ?undefinedTerm .
+    ?item ?classRef ?undefinedTerm .
+    VALUES ?classRef {
+      sh:class 
+      dcam:domainIncludes
+      dcam:rangeIncludes
+      rdfs:range
+      rdfs:domain
+    }
     FILTER NOT EXISTS {
-      ?undefinedTerm rdf:type owl:Class .
+      ?undefinedTerm rdf:type ?class .
+      VALUES ?class {
+        owl:Class
+        rdfs:Class
+      }
+    }
+    FILTER NOT EXISTS {
+      ?undefinedTerm rdfs:subClassOf ?class .
     }
     FILTER(!isBlank(?undefinedTerm))
     FILTER( ?undefinedTerm NOT IN (
@@ -234,10 +249,15 @@ WHERE {
       rdf:Property,
       rdfs:Class,
       rdfs:Datatype,
+      rdfs:Literal,
+      rdfs:Resource,
       sh:PrefixDeclaration,
       sh:NodeShape,
       sh:ShapeNode,
-      sh:SPARQLConstraint
+      sh:SPARQLConstraint,
+      xsd:nonNegativeInteger,
+      xsd:integer,
+      xsd:string
       )
     )
   }

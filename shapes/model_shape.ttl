@@ -31,6 +31,7 @@ ucns:AnnotationPropertyShape
     rdfs:range
     rdfs:domain
     rdfs:label
+    skos:note
     dcterms:modified
     dcterms:issued
     dcterms:description
@@ -60,6 +61,7 @@ ucns:ClassDefinitionShape
     owl:intersectionOf
     owl:unionOf
     rdfs:isDefinedBy
+    rdfs:seeAlso
     rdfs:subClassOf
     rdf:type
     rdfs:comment
@@ -68,6 +70,7 @@ ucns:ClassDefinitionShape
     skos:editorialNote
     skos:example
     skos:definition
+    skos:note
     skos:scopeNote
     dcterms:modified
   ) ;
@@ -111,6 +114,7 @@ ucns:DatatypePropertyShape
     rdfs:range
     rdfs:comment
     rdfs:label
+    skos:note
     dcterms:modified
     dcterms:issued
     dcterms:description
@@ -202,6 +206,7 @@ ucns:ObjectPropertyShape
     rdfs:comment
     rdfs:label
     rdfs:isDefinedBy
+    skos:note
     dcterms:modified
     dcterms:issued
     dcterms:description
