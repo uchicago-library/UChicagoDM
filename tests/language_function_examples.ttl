@@ -32,7 +32,7 @@ exd:_FirstLanguageTest
     uchicago:Note ,
     ninox:InferenceTest
     ;
-  uchicago:languageRole uchicago:LanguageRole_Subject ;
+  uchicago:languageRole uchicago:_LanguageRole_Subject ;
   dcterms:language <http://glottolog.org/resource/languoid/id/daza1244> ;
   ninox:expectedClass
     uchicago:LanguageFunction ,

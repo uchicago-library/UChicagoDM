@@ -57,28 +57,28 @@ uchicago:LanguageRole
   skos:prefLabel "Language Role" ;
   .
 
-uchicago:LanguageRole_Both
+uchicago:Note
+  a owl:Class ;
+  skos:definition "A Note object is one that provides clarification and description of the relationship between entities and the resource and how they can be described" ;
+  skos:prefLabel "Note" ;
+  .
+
+uchicago:_LanguageRole_Both
   a uchicago:LanguageRole ;
   skos:definition "Used if the language is both the primary vehicle for discussion as well as the subject of discussion." ;
   skos:prefLabel "Both" ;
   .
 
-uchicago:LanguageRole_Primary
+uchicago:_LanguageRole_Primary
   a uchicago:LanguageRole ;
   skos:definition "Used if the language is the primary one used to present the subject." ;
   skos:prefLabel "Primary" ;
   .
 
-uchicago:LanguageRole_Subject
+uchicago:_LanguageRole_Subject
   a uchicago:LanguageRole ;
   skos:definition "Used to present the Language as the subject under discussion in the resource." ;
   skos:prefLabel "Subject" ;
-  .
-
-uchicago:Note
-  a owl:Class ;
-  skos:definition "A Note object is one that provides clarification and description of the relationship between entities and the resource and how they can be described" ;
-  skos:prefLabel "Note" ;
   .
 
 uchicago:agent
