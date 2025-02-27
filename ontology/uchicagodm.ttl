@@ -1,6 +1,7 @@
 @prefix bf: <http://id.loc.gov/ontologies/bibframe/> .
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
 @prefix dcam: <http://purl.org/dc/dcam/> .
+@prefix dcmi: <http://purl.org/dc/dcmitype/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix edm: <http://www.europeana.eu/schemas/edm/> .
 @prefix erc: <https://www.dublincore.org/groups/kernel/spec/> .
@@ -63,12 +64,6 @@ uchicago:Note
   skos:prefLabel "Note" ;
   .
 
-uchicago:_LanguageRole_Both
-  a uchicago:LanguageRole ;
-  skos:definition "Used if the language is both the primary vehicle for discussion as well as the subject of discussion." ;
-  skos:prefLabel "Both" ;
-  .
-
 uchicago:_LanguageRole_Primary
   a uchicago:LanguageRole ;
   skos:definition "Used if the language is the primary one used to present the subject." ;
@@ -88,6 +83,20 @@ uchicago:agent
   skos:definition "Used to provide a link"@en ;
   skos:prefLabel "agent"@en ;
   skos:scopeNote "This property is primarily used to provide the link to the IRI for a person or organization if it exists, inside of a contribution object."@en ;
+  .
+
+uchicago:belongsToCollection
+  a
+    owl:DatatypeProperty ,
+    owl:ObjectProperty
+    ;
+  dcam:rangeIncludes
+    dcmi:Collection ,
+    xsd:string
+    ;
+  skos:definition "Create a link to which collection a resource or set of resources belongs to" ;
+  skos:prefLabel "belongs to collection"@en ;
+  skos:scopeNote "Can have either a IRI or a string as an object." ;
   .
 
 uchicago:language

@@ -166,6 +166,18 @@ dcam:rangeIncludes
   skos:prefLabel "range includes"@en ;
   .
 
+dcmi:Collection
+  a rdfs:Class ;
+  rdfs:label "Collection"@en ;
+  rdfs:comment "An aggregation of resources."@en ;
+  dcam:memberOf dcterms:DCMIType ;
+  dcterms:description "A collection is described as a group; its parts may also be separately described."@en ;
+  dcterms:issued "2000-07-11"^^xsd:date ;
+  rdfs:isDefinedBy <http://purl.org/dc/dcmitype/> ;
+  skos:definition "An aggregation of resources."@en ;
+  skos:prefLabel "Collection"@en ;
+  .
+
 dc:Subject
   a owl:Class ;
   skos:definition "The subject that describes what the object is about"@en ;
