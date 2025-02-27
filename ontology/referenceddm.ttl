@@ -39,6 +39,14 @@ bf:Contribution
   skos:prefLabel "Contribution"@en ;
   .
 
+bf:Role
+  a owl:Class ;
+  rdfs:label "Role" ;
+  dcterms:modified "2017-02-03 (New)" ;
+  skos:definition "Function played or provided by a contributor, e.g., author or illustrator" ;
+  skos:prefLabel "Role"@en ;
+  .
+
 bf:Work
   a owl:Class ;
   rdfs:label "Work" ;
@@ -126,6 +134,19 @@ bf:place
   rdfs:range rdfs:Resource ;
   skos:definition "Geographic location or place entity associated with a resource or element of description, such as the place associated with the publication, printing, distribution, issue, release or production of a resource, place of an event." ;
   skos:prefLabel "place"@en ;
+  .
+
+bf:role
+  a owl:ObjectProperty ;
+  rdfs:label "Contributor role" ;
+  dcterms:modified
+    "2016-04-21 (New)" ,
+    "2017-02-03 (Changed from data to object property, adjusted label and definition)"
+    ;
+  rdfs:domain bf:Contribution ;
+  rdfs:range bf:Role ;
+  skos:definition "Function provided by a contributor, e.g., author, illustrator, etc." ;
+  skos:prefLabel "contributor role"@en ;
   .
 
 rel:relator

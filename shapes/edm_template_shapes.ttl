@@ -52,9 +52,9 @@ ucns:AggregationShape
     ucns:_DataProviderProperty ,
     ucns:_EdmHasViewProperty ,
     ucns:_EdmRightsProperty ,
-    ucns:_FnCollectionProperty ,
     ucns:_OreIsDescribedByProperty ,
-    ucns:_ProviderProperty
+    ucns:_ProviderProperty ,
+    ucns:_UChicagoCollectionProperty
     ;
   sh:targetClass ore:Aggregation ;
   .
@@ -65,8 +65,7 @@ ucns:BfContributionNode
   sh:name "Contribution Node" ;
   sh:property
     ucns:_BfAgentProperty ,
-    ucns:_RelRelatorProperty ,
-    ucns:_UchicagoAgentProperty
+    ucns:_BfRoleProperty
     ;
   sh:targetClass bf:Contribution ;
   .
@@ -218,6 +217,15 @@ ucns:_BfElectronicLocatorProperty
   sh:minCount "1"^^xsd:integer ;
   sh:name "Identifier" ;
   sh:path bf:electronicLocator ;
+  .
+
+ucns:_BfRoleProperty
+  rdfs:comment "These should be derived from a controlled vocabulary" ;
+  sh:class bf:Agent ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:message "All Contributions must have a relator code" ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:path bf:role ;
   .
 
 ucns:_CreatedProperty
@@ -658,21 +666,6 @@ ucns:_ErcWhoUnknownProperty
   sh:path erc:who ;
   .
 
-ucns:_FnCollectionProperty
-  sh:message "Each aggregation belongs to at least one collection, sometimes it can be included in more than one collection." ;
-  sh:minCount "1"^^xsd:integer ;
-  sh:name "Collection" ;
-  sh:or (
-    [
-      sh:datatype xsd:string ;
-    ]
-    [
-      sh:nodeKind sh:IRI ;
-    ]
-  ) ;
-  sh:path fn:collection ;
-  .
-
 ucns:_ModifiedProperty
   sh:datatype xsd:dateTime ;
   sh:message "There must be at least one modified triple, but it can have more than one, the datatype needs to be xsd:dateTime." ;
@@ -777,15 +770,6 @@ ucns:_RdfsResourceTypeProperty
   sh:path rdf:type ;
   .
 
-ucns:_RelRelatorProperty
-  rdfs:comment "These should be derived from a controlled vocabulary" ;
-  sh:datatype xsd:string ;
-  sh:maxCount "1"^^xsd:integer ;
-  sh:message "All Contributions must have a relator code" ;
-  sh:minCount "1"^^xsd:integer ;
-  sh:path rel:relator ;
-  .
-
 ucns:_ResourceMapTypeProperty
   sh:hasValue ore:ResourceMap ;
   sh:maxCount "1"^^xsd:integer ;
@@ -806,13 +790,18 @@ ucns:_Sha512RDFValueProperty
   sh:path rdf:value ;
   .
 
-ucns:_UchicagoAgentProperty
-  rdfs:comment "Local practice is to use the uchicago namespace for a object property, and Bf Agent for the xsd:string." ;
-  sh:class bf:Agent ;
-  sh:maxCount "1"^^xsd:integer ;
-  sh:message "If an IRI for a person exists it should be added to the contribution." ;
-  sh:minCount "0"^^xsd:integer ;
-  sh:name "Uchicago Agent" ;
-  sh:path uchicago:agent ;
+ucns:_UchicagoCollectionProperty
+  sh:message "Each aggregation belongs to at least one collection, sometimes it can be included in more than one collection." ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:name "Collection" ;
+  sh:or (
+    [
+      sh:datatype xsd:string ;
+    ]
+    [
+      sh:nodeKind sh:IRI ;
+    ]
+  ) ;
+  sh:path uchicago:belongsToCollection ;
   .
 
