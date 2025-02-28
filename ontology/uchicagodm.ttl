@@ -85,7 +85,7 @@ uchicago:agent
   skos:scopeNote "This property is primarily used to provide the link to the IRI for a person or organization if it exists, inside of a contribution object."@en ;
   .
 
-uchicago:belongsToCollection
+uchicago:inCollection
   a
     owl:DatatypeProperty ,
     owl:ObjectProperty

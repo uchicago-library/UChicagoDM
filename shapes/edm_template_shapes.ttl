@@ -802,6 +802,6 @@ ucns:_UchicagoCollectionProperty
       sh:nodeKind sh:IRI ;
     ]
   ) ;
-  sh:path uchicago:belongsToCollection ;
+  sh:path uchicago:inCollection ;
   .
 
