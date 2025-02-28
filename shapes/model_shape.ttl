@@ -53,7 +53,7 @@ ucns:AnnotationPropertyShape
   .
 
 ucns:ClassDefinitionShape
-  a sh:ShapeNode ;
+  a sh:NodeShape ;
   sh:closed "true"^^xsd:boolean ;
   sh:ignoredProperties (
     owl:disjointWith
