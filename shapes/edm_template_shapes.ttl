@@ -10,6 +10,7 @@
 @prefix gvo: <http://vocab.getty.edu/ontology#> .
 @prefix icu: <http://lib.uchicago.edu/icu/> .
 @prefix lexvo: <http://lexvo.org/ontology#> .
+@prefix madsrdf: <http://www.loc.gov/mads/rdf/v1#> .
 @prefix olac: <http://www.language−archives.org/OLAC/metadata.html#> .
 @prefix ore: <http://www.openarchives.org/ore/terms/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -36,6 +37,10 @@
     [
       sh:namespace "http://www.w3.org/2004/02/skos/core#" ;
       sh:prefix "skos" ;
+    ] ,
+    [
+      sh:namespace "https://www.dublincore.org/groups/kernel/spec/" ;
+      sh:prefix "erc" ;
     ]
     ;
   .
@@ -221,7 +226,7 @@ ucns:_BfElectronicLocatorProperty
 
 ucns:_BfRoleProperty
   rdfs:comment "These should be derived from a controlled vocabulary" ;
-  sh:class bf:Agent ;
+  sh:class madsrdf:Authority ;
   sh:maxCount "1"^^xsd:integer ;
   sh:message "All Contributions must have a relator code" ;
   sh:minCount "1"^^xsd:integer ;
@@ -531,20 +536,20 @@ ucns:_EdmHasViewProperty
   .
 
 ucns:_EdmIsShownAtProperty
+  sh:datatype xsd:string ;
   sh:maxCount "1"^^xsd:integer ;
   sh:message "Either the isShownAt is the url for the web view of the object. There must be one and only one is shown at (or a is shown by). Is that too restrictive?" ;
   sh:minCount "1"^^xsd:integer ;
   sh:name "is shown at" ;
-  sh:nodeKind sh:IRI ;
   sh:path edm:isShownAt ;
   .
 
 ucns:_EdmIsShownByProperty
+  sh:datatype xsd:string ;
   sh:maxCount "1"^^xsd:integer ;
   sh:message "Either the isShownAt is the url for the web view of the object. There must be one and only one is shown by (or is shown at). Is that too restrictive?" ;
   sh:minCount "1"^^xsd:integer ;
   sh:name "is shown by" ;
-  sh:nodeKind sh:IRI ;
   sh:path edm:isShownBy ;
   .
 
@@ -636,6 +641,21 @@ ucns:_ErcWhoCreatorProperty
   sh:message "Every resource needs to have a who told the story. This should be derived from dcterms:creator, dcterms:contributor, or dcterms:publisher, in that order." ;
   sh:minCount "1"^^xsd:integer ;
   sh:path erc:who ;
+  sh:sparql [
+    a sh:SPARQLConstraint ;
+    sh:message "At least one of the dcterms:modified values should equal the dcterms:created value." ;
+    sh:prefixes <http://lib.uchicago.edu/shapes/> ;
+    sh:select """
+    SELECT $this $PATH ?creator
+        WHERE {
+          $this
+            $PATH ?who ;
+            dcterms:creator ?creator
+        .
+        FILTER(!CONTAINS(?who, ?creator))
+    }
+      """ ;
+  ] ;
   .
 
 ucns:_ErcWhoProperty
@@ -790,7 +810,7 @@ ucns:_Sha512RDFValueProperty
   sh:path rdf:value ;
   .
 
-ucns:_UchicagoCollectionProperty
+ucns:_UChicagoCollectionProperty
   sh:message "Each aggregation belongs to at least one collection, sometimes it can be included in more than one collection." ;
   sh:minCount "1"^^xsd:integer ;
   sh:name "Collection" ;

@@ -8,6 +8,7 @@
 @prefix fn: <http://www.w3.org/2005/xpath-functions> .
 @prefix gvo: <http://vocab.getty.edu/ontology#> .
 @prefix lexvo: <http://lexvo.org/ontology#> .
+@prefix madsrdf: <http://www.loc.gov/mads/rdf/v1#> .
 @prefix olac: <http://www.language-archives.org/OLAC/1.1/> .
 @prefix ore: <http://www.openarchives.org/ore/terms/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -954,6 +955,22 @@ olac:linguisticType
   rdfs:isDefinedBy olac:olac-linguistic-type.xsd ;
   skos:definition "Provides a broad classification of the nature of the resource from a linguistic point of view (namely, as a lexicon, a primary text, or a language description)." ;
   skos:prefLabel "Linguistic Data Type"@en ;
+  .
+
+madsrdf:Authority
+  a owl:Class ;
+  rdfs:label "Authority" ;
+  rdfs:comment """
+  These are disjoint with:
+  owl:disjointWith
+    madsrdf:DeprecatedAuthority ,
+    madsrdf:MADSCollection ,
+    madsrdf:MADSScheme ,
+    madsrdf:Variant
+    ;
+  """ ;
+  skos:definition "A concept with a controlled label" ;
+  skos:prefLabel "Authority" ;
   .
 
 premis:Bitstream
