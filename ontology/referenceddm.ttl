@@ -962,6 +962,7 @@ madsrdf:Authority
   rdfs:label "Authority" ;
   rdfs:comment """
   These are disjoint with:
+  We are not including them here because we dont intend to pull in all of these classes.
   owl:disjointWith
     madsrdf:DeprecatedAuthority ,
     madsrdf:MADSCollection ,
