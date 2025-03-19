@@ -434,15 +434,8 @@ The Year Notation
   sh:message "Should have a dcterms date that conforms to either ISO 8601 or EDTF" ;
   sh:minCount "0"^^xsd:integer ;
   sh:name "Dcterms Date" ;
-  sh:or (
-    [
-      sh:pattern "^((\\.{2})?(\\/)?(\\-)?(\\?|~|%)?([0-9X]{4})(\\?|~|%)?((-(\\?|~|%)?([0-9]{2}|[0-9X]{2})(\\?|~|%)?)(-((\\?|~|%)?)([0-9]{2}|[0-9X]{2})(\\?|~|%)?)?(T[0-9]{2}(:[0-9]{2}(:[0-9]{2}(Z|((-|\\+)[0-9]{2}(:[0-9]{2})?))?)?)?)?)?(\\?|~|%)?(\\/)?(\\.{2})?)+$" ;
-    ]
-    [
-      sh:hasValue "(:unav)" ;
-    ]
-  ) ;
   sh:path dcterms:date ;
+  sh:pattern "^((\\.{2})?(\\/)?(\\-)?(\\?|~|%)?([0-9X]{4})(\\?|~|%)?((-(\\?|~|%)?([0-9]{2}|[0-9X]{2})(\\?|~|%)?)(-((\\?|~|%)?)([0-9]{2}|[0-9X]{2})(\\?|~|%)?)?(T[0-9]{2}(:[0-9]{2}(:[0-9]{2}(Z|((-|\\+)[0-9]{2}(:[0-9]{2})?))?)?)?)?)?(\\?|~|%)?(\\/)?(\\.{2})?)+$" ;
   .
 
 ucns:_DctermsFormatProperty
@@ -636,7 +629,6 @@ ucns:_ErcWhoContributorProperty
 
 ucns:_ErcWhoCreatorProperty
   rdfs:comment "The parent sh:or properties for this manage the order for which these are to be derived." ;
-  sh:equals dcterms:creator ;
   sh:maxCount "1"^^xsd:integer ;
   sh:message "Every resource needs to have a who told the story. This should be derived from dcterms:creator, dcterms:contributor, or dcterms:publisher, in that order." ;
   sh:minCount "1"^^xsd:integer ;
@@ -647,14 +639,14 @@ ucns:_ErcWhoCreatorProperty
     sh:prefixes <http://lib.uchicago.edu/shapes/> ;
     sh:select """
     SELECT $this $PATH ?creator
-        WHERE {
-          $this
-            $PATH ?who ;
-            dcterms:creator ?creator
-        .
-        FILTER(!CONTAINS(?who, ?creator))
+    WHERE {
+      $this
+        $PATH ?who ;
+        dcterms:creator ?creator
+      .
+      FILTER(!CONTAINS(?who, ?creator))
     }
-      """ ;
+    """ ;
   ] ;
   .
 
