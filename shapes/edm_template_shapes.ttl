@@ -341,8 +341,8 @@ ucns:_DcSubjectProperty
   .
 
 ucns:_DcTitleProperty
+  rdfs:comment "Do we want to restrict the title to only bing one? There are some advantages to that." ;
   sh:datatype xsd:string ;
-  sh:maxCount "1"^^xsd:integer ;
   sh:message "dc:title is required." ;
   sh:minCount "1"^^xsd:integer ;
   sh:name "Title" ;
