@@ -112,10 +112,3 @@ uchicago:languageRole
   skos:prefLabel "language role"@en ;
   .
 
-uchicago:relator
-  a owl:AnnotationProperty ;
-  rdfs:seeAlso bf:role ;
-  skos:definition "Used to describe the role or contribution type that an agent had in the creation of a resource." ;
-  skos:prefLabel "relator"@en ;
-  .
-
