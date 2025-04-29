@@ -1,0 +1,114 @@
+@prefix bf: <http://id.loc.gov/ontologies/bibframe/> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcam: <http://purl.org/dc/dcam/> .
+@prefix dcmi: <http://purl.org/dc/dcmitype/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix edm: <http://www.europeana.eu/schemas/edm/> .
+@prefix erc: <https://www.dublincore.org/groups/kernel/spec/> .
+@prefix fn: <http://www.w3.org/2005/xpath-functions> .
+@prefix gvo: <http://vocab.getty.edu/ontology#> .
+@prefix lexvo: <http://lexvo.org/ontology#> .
+@prefix olac: <http://www.language-archives.org/OLAC/1.1/> .
+@prefix ore: <http://www.openarchives.org/ore/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix premis: <http://www.loc.gov/premis/rdf/v3/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rel: <http://id.loc.gov/vocabulary/relators/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix uchicago: <http://lib.uchicago.edu/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+uchicago:Category
+  a owl:Class ;
+  skos:definition "A category is a controlled vocabulary of terms that can be used to describe an object or item." ;
+  skos:prefLabel "Category" ;
+  skos:scopeNote "Subclass Category to create different types of controlled vocabulary terms." ;
+  .
+
+uchicago:LanguageFunction
+  a owl:Class ;
+  owl:equivalentClass [
+    a owl:Class ;
+    owl:intersectionOf (
+      uchicago:Note
+      [
+        a owl:Restriction ;
+        rdfs:comment "This is an illustrative axiom to show how these things should be used, but is not preferable OWL." ;
+        owl:onProperty uchicago:languageRole ;
+        owl:someValuesFrom uchicago:LanguageRole ;
+      ]
+      [
+        a owl:Restriction ;
+        rdfs:comment "The values of this string need to belong to the ISO-639 list of language codes." ;
+        owl:onProperty dcterms:language ;
+        owl:someValuesFrom dcterms:LinguisticSystem ;
+      ]
+    ) ;
+  ] ;
+  skos:definition "Describes the function a language has in the resource. For example, is the language the subject of the discussion? or the language in which the discussion was conducted."@en ;
+  skos:prefLabel "Language Function"@en ;
+  .
+
+uchicago:LanguageRole
+  a owl:Class ;
+  rdfs:subClassOf uchicago:Category ;
+  skos:definition "Describe the way a language contributes to the final product." ;
+  skos:prefLabel "Language Role" ;
+  .
+
+uchicago:Note
+  a owl:Class ;
+  skos:definition "A Note object is one that provides clarification and description of the relationship between entities and the resource and how they can be described" ;
+  skos:prefLabel "Note" ;
+  .
+
+uchicago:_LanguageRole_Primary
+  a uchicago:LanguageRole ;
+  skos:definition "Used if the language is the primary one used to present the subject." ;
+  skos:prefLabel "Primary" ;
+  .
+
+uchicago:_LanguageRole_Subject
+  a uchicago:LanguageRole ;
+  skos:definition "Used to present the Language as the subject under discussion in the resource." ;
+  skos:prefLabel "Subject" ;
+  .
+
+uchicago:agent
+  a owl:ObjectProperty ;
+  dcam:domainIncludes bf:Contribution ;
+  dcam:rangeIncludes bf:Agent ;
+  skos:definition "Used to provide a link"@en ;
+  skos:prefLabel "agent"@en ;
+  skos:scopeNote "This property is primarily used to provide the link to the IRI for a person or organization if it exists, inside of a contribution object."@en ;
+  .
+
+uchicago:inCollection
+  a
+    owl:DatatypeProperty ,
+    owl:ObjectProperty
+    ;
+  dcam:rangeIncludes
+    dcmi:Collection ,
+    xsd:string
+    ;
+  skos:definition "Create a link to which collection a resource or set of resources belongs to" ;
+  skos:prefLabel "belongs to collection"@en ;
+  skos:scopeNote "Can have either a IRI or a string as an object." ;
+  .
+
+uchicago:language
+  a owl:AnnotationProperty ;
+  dcam:rangeIncludes uchicago:LanguageFunction ;
+  skos:definition "Provides a link to a language function object that contains the information about what language is the subject of discussion or used by the subject, and what language is the primary language used in investigation."@en ;
+  skos:prefLabel "language"@en ;
+  .
+
+uchicago:languageRole
+  a owl:AnnotationProperty ;
+  skos:definition "The role the language has in the " ;
+  skos:prefLabel "language role"@en ;
+  .
+
