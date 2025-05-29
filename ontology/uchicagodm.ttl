@@ -64,16 +64,16 @@ uchicago:Note
   skos:prefLabel "Note" ;
   .
 
-uchicago:_LanguageRole_Primary
+uchicago:_LanguageRole_Language
   a uchicago:LanguageRole ;
   skos:definition "Used if the language is the primary one used to present the subject." ;
-  skos:prefLabel "Primary" ;
+  skos:prefLabel "Language" ;
   .
 
 uchicago:_LanguageRole_Subject
   a uchicago:LanguageRole ;
   skos:definition "Used to present the Language as the subject under discussion in the resource." ;
-  skos:prefLabel "Subject" ;
+  skos:prefLabel "Subject language" ;
   .
 
 uchicago:agent
