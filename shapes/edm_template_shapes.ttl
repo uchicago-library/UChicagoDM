@@ -131,6 +131,8 @@ ucns:ProvidedCHOShape
     ucns:_DcLanguageProperty ,
     ucns:_DcTypeProperty ,
     ucns:_DctermsDateProperty ,
+    ucns:_DctermsHasFormatProperty ,
+    ucns:_DctermsHasPartProperty ,
     ucns:_DctermsLanguageProperty ,
     ucns:_DctermsTypeProperty ,
     ucns:_EdmTypeProperty ,
@@ -445,6 +447,20 @@ ucns:_DctermsFormatProperty
   sh:minCount "1"^^xsd:integer ;
   sh:name "Dcterms Format Property" ;
   sh:path dcterms:format ;
+  .
+
+ucns:_DctermsHasFormatProperty
+  sh:class edm:ProvidedCHO ;
+  sh:message "A dcterms format property needs to also be a ProvidedCHO" ;
+  sh:name "Has Format Property" ;
+  sh:path dcterms:hasFormat ;
+  .
+
+ucns:_DctermsHasPartProperty
+  sh:class edm:ProvidedCHO ;
+  sh:message "A dcterms has part needs to have the class ProvidedCHO" ;
+  sh:name "Has Part Property" ;
+  sh:path dcterms:hasPart ;
   .
 
 ucns:_DctermsLanguageProperty
