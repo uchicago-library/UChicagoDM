@@ -352,23 +352,34 @@ ucns:_DcTitleProperty
   .
 
 ucns:_DcTypeProperty
-  rdfs:comment """The `dc:type` property does not belong to the class
-`dcterms:DCMIType` in the RDF sense, rather, it has a `dcam` property
-`memberOf` to show that it belongs to that class. I am not sure if I understand
-why it was modeled this way, but that is why we are linking to a node shape, that
-constrains it this way.
+  rdfs:comment """
+We can add a sparql constraint to a Property Shape by
+  using the magic variable `$PATH`, this will interject the
+  `sh:path` into the query.
+
+  We are searching for `dcterms:type` that doesn't have a corresponding `dc:type`
+
   """ ;
-  sh:message "All term types should belong to the DCM class" ;
-  sh:minCount "1"^^xsd:integer ;
-  sh:name "Type" ;
-  sh:node [
-    a sh:NodeShape ;
-    sh:property [
-      sh:hasValue dcterms:DCMIType ;
-      sh:path dcam:memberOf ;
-    ] ;
-  ] ;
+  sh:message "The dcterms:type needs to be the same as the dc:type" ;
+  sh:name "Dcterms Type" ;
   sh:path dc:type ;
+  sh:sparql [
+    a sh:SPARQLConstraint ;
+    sh:message "Values of dcterms:Types match  the dc:type" ;
+    sh:prefixes <http://lib.uchicago.edu/shapes/> ;
+    sh:select """
+      SELECT $this (dc:type AS ?path) ?dcValue
+      WHERE {
+          $this
+            $PATH ?termsValue ;
+        .
+        FILTER NOT EXISTS {
+          ?this dcterms:type ?dcmitype .
+          ?dcmitype skos:prefLabel ?termsValue .
+        }
+      }
+    """ ;
+  ] ;
   .
 
 ucns:_DctermsDateProperty
@@ -506,34 +517,23 @@ ucns:_DctermsTemporalProperty
   .
 
 ucns:_DctermsTypeProperty
-  rdfs:comment """
-We can add a sparql constraint to a Property Shape by
-  using the magic variable `$PATH`, this will interject the
-  `sh:path` into the query.
-
-  We are searching for `dcterms:type` that doesn't have a corresponding `dc:type`
-
+  rdfs:comment """The object of the `dcterms:type` property does not belong to the class
+`dcterms:DCMIType` in the RDF sense, rather, it has a `dcam` property
+`memberOf` to show that it belongs to that class. I am not sure if I understand
+why it was modeled this way, but that is why we are linking to a node shape, that
+constrains it this way.
   """ ;
-  sh:message "The dcterms:type needs to be the same as the dc:type" ;
-  sh:name "Dcterms Type" ;
-  sh:path dcterms:type ;
-  sh:sparql [
-    a sh:SPARQLConstraint ;
-    sh:message "Values of dcterms:Types match  the dc:type" ;
-    sh:prefixes <http://lib.uchicago.edu/shapes/> ;
-    sh:select """
-      SELECT $this (dc:type AS ?path) ?dcValue
-      WHERE {
-          $this
-            $PATH ?termsValue ;
-        .
-        FILTER NOT EXISTS {
-          ?this dc:type ?dcmitype .
-          ?dcmitype skos:prefLabel ?termsValue .
-        }
-      }
-    """ ;
+  sh:message "All term types should belong to the DCM class" ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:name "Type" ;
+  sh:node [
+    a sh:NodeShape ;
+    sh:property [
+      sh:hasValue dcterms:DCMIType ;
+      sh:path dcam:memberOf ;
+    ] ;
   ] ;
+  sh:path dcterms:type ;
   .
 
 ucns:_EdmHasViewProperty
