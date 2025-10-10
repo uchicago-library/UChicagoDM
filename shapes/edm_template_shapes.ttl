@@ -4,6 +4,7 @@
 @prefix dcam: <http://purl.org/dc/dcam/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix dma: <http://lib.uchicago.edu/dma/> .
+@prefix ebucore: <http://www.ebu.ch/metadata/ontologies/ebucore/ebucore#> .
 @prefix edm: <http://www.europeana.eu/schemas/edm/> .
 @prefix erc: <https://www.dublincore.org/groups/kernel/spec/> .
 @prefix fn: <http://www.w3.org/2005/xpath-functions> .
@@ -83,6 +84,7 @@ ucns:EdmWebResourceShape
     ucns:_ArkDctermsIdentifierProperty ,
     ucns:_BfElectronicLocatorProperty ,
     ucns:_DctermsFormatProperty ,
+    ucns:_EbucoreHasMimeTypeProperty ,
     ucns:_EdmWebResourceTypeProperty ,
     ucns:_PremisFixityProperty ,
     ucns:_PremisOriginalNameProperty ,
@@ -193,7 +195,7 @@ ucns:_AggregationTypeProperty
 ucns:_ArkDctermsIdentifierProperty
   sh:datatype xsd:string ;
   sh:maxCount "1"^^xsd:integer ;
-  sh:message "All resources with an ARK identifier need to have a match need to have an identifier." ;
+  sh:message "All resources with an ARK identifier need to have a match that specifies an ARK identifier." ;
   sh:minCount "1"^^xsd:integer ;
   sh:name "Identifier" ;
   sh:path dcterms:identifier ;
@@ -536,6 +538,16 @@ constrains it this way.
   sh:path dcterms:type ;
   .
 
+ucns:_EbucoreHasMimeTypeProperty
+  rdfs:comment "Should these be pulled in from the MimeTypes? We could create a taxonomy for these to add controls for them. " ;
+  sh:datatype xsd:string ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:message "The mime type is a sting" ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:name "Has Mime Type Property" ;
+  sh:path ebucore:hasMimeType ;
+  .
+
 ucns:_EdmHasViewProperty
   sh:class edm:WebResource ;
   sh:maxCount "1"^^xsd:integer ;
@@ -545,7 +557,7 @@ ucns:_EdmHasViewProperty
   .
 
 ucns:_EdmIsShownAtProperty
-  sh:datatype xsd:string ;
+  sh:class edm:ProvidedCHO ;
   sh:maxCount "1"^^xsd:integer ;
   sh:message "Either the isShownAt is the url for the web view of the object. There must be one and only one is shown at (or a is shown by). Is that too restrictive?" ;
   sh:minCount "1"^^xsd:integer ;
@@ -554,7 +566,7 @@ ucns:_EdmIsShownAtProperty
   .
 
 ucns:_EdmIsShownByProperty
-  sh:datatype xsd:string ;
+  sh:class edm:WebResource ;
   sh:maxCount "1"^^xsd:integer ;
   sh:message "Either the isShownAt is the url for the web view of the object. There must be one and only one is shown by (or is shown at). Is that too restrictive?" ;
   sh:minCount "1"^^xsd:integer ;

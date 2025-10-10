@@ -3,6 +3,7 @@
 @prefix dcam: <http://purl.org/dc/dcam/> .
 @prefix dcmi: <http://purl.org/dc/dcmitype/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ebucore: <http://www.ebu.ch/metadata/ontologies/ebucore/> .
 @prefix edm: <http://www.europeana.eu/schemas/edm/> .
 @prefix erc: <https://www.dublincore.org/groups/kernel/spec/> .
 @prefix fn: <http://www.w3.org/2005/xpath-functions> .
@@ -779,6 +780,25 @@ gvo:Subject
   skos:editorialNote "Implemented as skos:Concept or iso:ThesaurusArray and skos:Collection"@en ;
   skos:prefLabel "Subject"@en ;
   skos:scopeNote "May be Facet, GuideTerm, Hierarchy, Concept, AdminPlaceConcept, PhysPlaceConcept, PhysAdminPlaceConcept, or ObsoleteSubject."@en ;
+  .
+
+<http://www.ebu.ch/metadata/ontologies/ebucore/ebucore#hasFormat>
+  a rdf:Property ;
+  rdfs:label "Format"@en ;
+  rdfs:comment
+    "Range: string, Format or any Format-related Concept"@en ,
+    "To identify a Format"@en
+    ;
+  .
+
+<http://www.ebu.ch/metadata/ontologies/ebucore/ebucore#hasMimeType>
+  a rdf:Property ;
+  rdfs:subPropertyOf <http://www.ebu.ch/metadata/ontologies/ebucore/ebucore#hasFormat> ;
+  rdfs:label "Mime type"@en ;
+  rdfs:comment
+    "Range: string or MimeType"@en ,
+    "To specify the Mime type of a Resource."@en
+    ;
   .
 
 edm:Agent
