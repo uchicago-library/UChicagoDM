@@ -24,6 +24,7 @@
 
 bf:Agent
   a owl:Class ;
+  rdfs:subClassOf <http://xmlns.com/foaf/0.1/Agent> ;
   rdfs:label "Agent" ;
   dcterms:modified
     "2016-04-21 (New)" ,
@@ -60,13 +61,12 @@ bf:Work
 bf:agent
   a owl:ObjectProperty ;
   rdfs:label "Associated agent" ;
-  rdfs:comment "Local practice is to use the bf:agent for the semantic web links; and the uchicago:agent for the person string." ;
+  rdfs:comment "Suggested value - bf:Agent or foaf:Agent" ;
   dcterms:modified
     "2016-04-21 (New)" ,
-    "2021-06-09 (Broadened range [GH63])"
+    "2021-06-09 (Broadened range [GH63])" ,
+    "2025-01-23 (Ontological correction - partially addresses [GH121])"
     ;
-  rdfs:domain rdfs:Resource ;
-  rdfs:range rdfs:Resource ;
   skos:definition "Entity associated with a resource or element of description, such as the name of the entity responsible for the content or of the publication, printing, distribution, issue, release or production of a resource." ;
   skos:prefLabel "associated agent"@en ;
   .
@@ -74,8 +74,13 @@ bf:agent
 bf:content
   a owl:ObjectProperty ;
   rdfs:label "Content type" ;
+  rdfs:comment "Suggested value - bf:Content or skos:Concept" ;
+  dcterms:modified
+    "2016-04-21 (New)" ,
+    "2022-10-03 (Broadened range [GH71])" ,
+    "2025-01-23 (Ontological correction - partially addresses [GH121])"
+    ;
   rdfs:domain bf:Work ;
-  rdfs:range rdfs:Resource ;
   skos:definition "Categorization reflecting the fundamental form of communication in which the content is expressed and the human sense through which it is intended to be perceived." ;
   skos:prefLabel "content type"@en ;
   .
@@ -96,30 +101,27 @@ bf:contribution
 bf:electronicLocator
   a owl:ObjectProperty ;
   rdfs:label "Electronic location" ;
-  rdfs:comment "Used for webResources" ;
-  dcam:domainIncludes edm:WebResource ;
   dcterms:modified
     "2016-04-21 (New)" ,
-    "2021-06-09 (Removed domain [GH66])"
+    "2021-06-09 (Removed domain [GH66])" ,
+    "2025-01-23 (Ontological correction - partially addresses [GH121])"
     ;
-  rdfs:domain rdfs:Resource ;
-  rdfs:range rdfs:Resource ;
   skos:definition "Electronic location from which the resource is available." ;
   skos:prefLabel "electronic location"@en ;
   .
 
 bf:genreForm
-  a
-    owl:DatatypeProperty ,
-    owl:ObjectProperty
-    ;
+  a owl:ObjectProperty ;
   rdfs:label "Genre/form" ;
-  rdfs:comment "Suggested use - With Work, Instance or Item" ;
+  rdfs:comment
+    "Suggested use - With Work, Instance or Item" ,
+    "Suggested value - bf:GenreForm or madsrdf:GenreForm or skos:Concept"
+    ;
   dcterms:modified
     "2016-04-21 (New)" ,
-    "2021-06-09 (Broadened range [GH16])"
+    "2021-06-09 (Broadened range [GH16])" ,
+    "2025-01-23 (Ontological correction - partially addresses [GH121])"
     ;
-  rdfs:range rdfs:Resource ;
   skos:definition "Form category or genre to which a resource belongs" ;
   skos:prefLabel "genre/form"@en ;
   .
@@ -127,13 +129,12 @@ bf:genreForm
 bf:place
   a owl:ObjectProperty ;
   rdfs:label "Place" ;
-  rdfs:comment "We are using this for of-ness. use dcterms:spatial for about-ness" ;
+  rdfs:comment "Suggested value - bf:Place or madsrdf:Geographic" ;
   dcterms:modified
     "2016-04-21 (New)" ,
-    "2021-06-09 (Broadened range [GH19])"
+    "2021-06-09 (Broadened range [GH19])" ,
+    "2025-01-23 (Ontological correction - partially addresses [GH121])"
     ;
-  rdfs:domain rdfs:Resource ;
-  rdfs:range rdfs:Resource ;
   skos:definition "Geographic location or place entity associated with a resource or element of description, such as the place associated with the publication, printing, distribution, issue, release or production of a resource, place of an event." ;
   skos:prefLabel "place"@en ;
   .
