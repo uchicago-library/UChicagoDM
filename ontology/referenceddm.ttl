@@ -5,7 +5,7 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix ebucore: <http://www.ebu.ch/metadata/ontologies/ebucore/> .
 @prefix edm: <http://www.europeana.eu/schemas/edm/> .
-@prefix erc: <https://www.dublincore.org/groups/kernel/spec/> .
+@prefix erc: <http://purl.org/kernel/elements/1.1/> .
 @prefix fn: <http://www.w3.org/2005/xpath-functions> .
 @prefix gvo: <http://vocab.getty.edu/ontology#> .
 @prefix lexvo: <http://lexvo.org/ontology#> .
@@ -735,6 +735,33 @@ dcterms:type
   skos:scopeNote "Recommended practice is to use a controlled vocabulary such as the DCMI Type Vocabulary [[DCMI-TYPE](http://dublincore.org/documents/dcmi-type-vocabulary/)]. To describe the file format, physical medium, or dimensions of the resource, use the property Format."@en ;
   .
 
+erc:what
+  a owl:AnnotationProperty ;
+  skos:definition " The value is drawn from dc:title or dc:description, in that order." ;
+  skos:prefLabel "erc what"@en ;
+  .
+
+erc:when
+  a owl:AnnotationProperty ;
+  skos:definition "String-literal values conforming to ISO 8601 or the Extended Date/Time Format Specification (EDTF) are used in that order. If a date is not supplied, then use erc:when '(:unkn) unknown'" ;
+  skos:prefLabel "erc when"@en ;
+  skos:scopeNote "This is drawn from dcterms:date." ;
+  .
+
+erc:where
+  a owl:AnnotationProperty ;
+  skos:definition "The value is drawn from dc:identifier, which must be present." ;
+  skos:prefLabel "erc where"@en ;
+  skos:scopeNote "this is the permalink to a digital resource." ;
+  .
+
+erc:who
+  a owl:AnnotationProperty ;
+  skos:definition "who 'told' it (from DC Creator, Contributor, and Publisher)" ;
+  skos:prefLabel "erc who"@en ;
+  skos:scopeNote "This is derived from the dc:creator, then dcterms:contributor, and finally dcterms:publisher if neither of the previous exist" ;
+  .
+
 gvo:AdminPlaceConcept
   a owl:Class ;
   rdfs:subClassOf gvo:Subject ;
@@ -1397,32 +1424,5 @@ collection(xs:string?) as item()* """ ;
   a owl:Class ;
   skos:definition "The Hash value in sha512" ;
   skos:prefLabel "Sha512 Hash" ;
-  .
-
-erc:what
-  a owl:AnnotationProperty ;
-  skos:definition " The value is drawn from dc:title or dc:description, in that order." ;
-  skos:prefLabel "erc what"@en ;
-  .
-
-erc:when
-  a owl:AnnotationProperty ;
-  skos:definition "String-literal values conforming to ISO 8601 or the Extended Date/Time Format Specification (EDTF) are used in that order. If a date is not supplied, then use erc:when '(:unkn) unknown'" ;
-  skos:prefLabel "erc when"@en ;
-  skos:scopeNote "This is drawn from dcterms:date." ;
-  .
-
-erc:where
-  a owl:AnnotationProperty ;
-  skos:definition "The value is drawn from dc:identifier, which must be present." ;
-  skos:prefLabel "erc where"@en ;
-  skos:scopeNote "this is the permalink to a digital resource." ;
-  .
-
-erc:who
-  a owl:AnnotationProperty ;
-  skos:definition "who 'told' it (from DC Creator, Contributor, and Publisher)" ;
-  skos:prefLabel "erc who"@en ;
-  skos:scopeNote "This is derived from the dc:creator, then dcterms:contributor, and finally dcterms:publisher if neither of the previous exist" ;
   .
 

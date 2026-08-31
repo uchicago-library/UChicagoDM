@@ -4,7 +4,7 @@
 @prefix dcmi: <http://purl.org/dc/dcmitype/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix edm: <http://www.europeana.eu/schemas/edm/> .
-@prefix erc: <https://www.dublincore.org/groups/kernel/spec/> .
+@prefix erc: <http://purl.org/kernel/elements/1.1/> .
 @prefix fn: <http://www.w3.org/2005/xpath-functions> .
 @prefix gvo: <http://vocab.getty.edu/ontology#> .
 @prefix lexvo: <http://lexvo.org/ontology#> .
@@ -77,12 +77,10 @@ uchicago:_LanguageRole_Subject
   .
 
 uchicago:agent
-  a owl:ObjectProperty ;
-  dcam:domainIncludes bf:Contribution ;
-  dcam:rangeIncludes bf:Agent ;
-  skos:definition "Used to provide a link"@en ;
+  a owl:DatatypeProperty ;
+  skos:definition "A string representation of an agent"@en ;
   skos:prefLabel "agent"@en ;
-  skos:scopeNote "This property is primarily used to provide the link to the IRI for a person or organization if it exists, inside of a contribution object."@en ;
+  skos:scopeNote "This property is primarily used to be the default agent for an organization or a person, the uri (if it exists) should be referenced with bf:agent"@en ;
   .
 
 uchicago:inCollection

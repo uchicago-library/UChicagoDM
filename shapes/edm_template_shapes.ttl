@@ -6,7 +6,7 @@
 @prefix dma: <http://lib.uchicago.edu/dma/> .
 @prefix ebucore: <http://www.ebu.ch/metadata/ontologies/ebucore/ebucore#> .
 @prefix edm: <http://www.europeana.eu/schemas/edm/> .
-@prefix erc: <https://www.dublincore.org/groups/kernel/spec/> .
+@prefix erc: <http://purl.org/kernel/elements/1.1/> .
 @prefix fn: <http://www.w3.org/2005/xpath-functions> .
 @prefix gvo: <http://vocab.getty.edu/ontology#> .
 @prefix icu: <http://lib.uchicago.edu/icu/> .
@@ -34,6 +34,10 @@
     [
       sh:namespace "http://purl.org/dc/terms/" ;
       sh:prefix "dcterms" ;
+    ] ,
+    [
+      sh:namespace "http://www.w3.org/2000/01/rdf-schema#" ;
+      sh:prefix "rdfs" ;
     ] ,
     [
       sh:namespace "http://www.w3.org/2004/02/skos/core#" ;
@@ -71,7 +75,8 @@ ucns:BfContributionNode
   sh:name "Contribution Node" ;
   sh:property
     ucns:_BfAgentProperty ,
-    ucns:_BfRoleProperty
+    ucns:_BfRoleProperty ,
+    ucns:_UChicagoAgentProperty
     ;
   sh:targetClass bf:Contribution ;
   .
@@ -194,20 +199,23 @@ ucns:_AggregationTypeProperty
 
 ucns:_ArkDctermsIdentifierProperty
   sh:datatype xsd:string ;
-  sh:maxCount "1"^^xsd:integer ;
   sh:message "All resources with an ARK identifier need to have a match that specifies an ARK identifier." ;
   sh:minCount "1"^^xsd:integer ;
   sh:name "Identifier" ;
+  sh:or (
+    sh:pattern
+    "^https:\\/\\/pi\\.lib\\.uchicago\\.edu\\/1001\\/org\\/ochre\\/[0-9a-z]{8}-[0-9a-z]{4}-[0-9a-z]{4}-[0-9]{12}((\\/file(\\.(wav|tif))|&load)?"
+    sh:pattern
+    "^https:\\/\\/n2t\\.net\\/ark:61001\\/[0-9a-zA-Z]{12}(\\/file(\\.(wav|tif)))?$"
+  ) ;
   sh:path dcterms:identifier ;
-  sh:pattern "^https:\\/\\/n2t\\.net\\/ark:61001\\/[0-9a-zA-Z]{12}(\\/file(\\.(wav|tif)))?$" ;
   .
 
 ucns:_BfAgentProperty
-  sh:datatype xsd:string ;
   sh:maxCount "1"^^xsd:integer ;
   sh:message "All Contributors need a bf agent that is a string." ;
-  sh:minCount "1"^^xsd:integer ;
   sh:name "Bf Agent" ;
+  sh:nodeKind sh:IRI ;
   sh:path bf:agent ;
   .
 
@@ -220,16 +228,19 @@ ucns:_BfContributionProperty
   .
 
 ucns:_BfElectronicLocatorProperty
-  sh:datatype xsd:string ;
   sh:maxCount "1"^^xsd:integer ;
   sh:message "All WebResource needs to have a URL." ;
   sh:minCount "1"^^xsd:integer ;
   sh:name "Identifier" ;
+  sh:nodeKind sh:IRI ;
   sh:path bf:electronicLocator ;
   .
 
 ucns:_BfRoleProperty
-  rdfs:comment "These should be derived from a controlled vocabulary" ;
+  rdfs:comment
+    "Bibframe makes each of these a bf:Role, a madsrdf:Authority is broader, and they should come from a controlled vocabulary." ,
+    "These should be derived from a controlled vocabulary"
+    ;
   sh:class madsrdf:Authority ;
   sh:maxCount "1"^^xsd:integer ;
   sh:message "All Contributions must have a relator code" ;
@@ -337,10 +348,10 @@ ucns:_DcLanguageProperty
 
 ucns:_DcSubjectProperty
   rdfs:comment "I have it defined as a IRI, it would be better to day it can be of a specific class of a controlled vocabulary, but the dublin core spec says that it isn't necessary to be a URI, just preferable." ;
+  sh:datatype xsd:string ;
   sh:message "Multiple subjects can exist on an item, it is preferable that they be linked to a controlled vocabulary." ;
   sh:minCount "1"^^xsd:integer ;
   sh:name "Subject" ;
-  sh:nodeKind sh:IRI ;
   sh:path dc:subject ;
   .
 
@@ -374,11 +385,9 @@ We can add a sparql constraint to a Property Shape by
       WHERE {
           $this
             $PATH ?termsValue ;
+            dcterms:type/rdfs:label ?dcmiLabel ;
         .
-        FILTER NOT EXISTS {
-          ?this dcterms:type ?dcmitype .
-          ?dcmitype skos:prefLabel ?termsValue .
-        }
+        FILTER(?termsValue != str(?dcmiLabel))
       }
     """ ;
   ] ;
@@ -457,7 +466,6 @@ ucns:_DctermsFormatProperty
   sh:class dcterms:FileFormat ;
   sh:maxCount "1"^^xsd:integer ;
   sh:message "When required, a `dcterms:format` is from the class dcterms:FileFormat" ;
-  sh:minCount "1"^^xsd:integer ;
   sh:name "Dcterms Format Property" ;
   sh:path dcterms:format ;
   .
@@ -618,7 +626,7 @@ ucns:_ErcWhatProperty
   .
 
 ucns:_ErcWhenKnownProperty
-  sh:equals dcterms:date ;
+  sh:equals dc:date ;
   sh:maxCount "1"^^xsd:integer ;
   sh:message "Every resource needs a when. It should equal the dcterms:date" ;
   sh:minCount "1"^^xsd:integer ;
@@ -639,12 +647,28 @@ ucns:_ErcWhenUnknownProperty
   .
 
 ucns:_ErcWhereProperty
-  sh:equals dcterms:identifier ;
   sh:maxCount "1"^^xsd:integer ;
   sh:message "Every resource needs a where field, drawn from the dcterms:identifier." ;
   sh:minCount "1"^^xsd:integer ;
   sh:name "Where" ;
   sh:path erc:where ;
+  sh:sparql [
+    a sh:SPARQLConstraint ;
+    sh:message "" ;
+    sh:prefixes <http://lib.uchicago.edu/shapes/> ;
+    sh:select '''
+    SELECT $this $PATH
+    WHERE {
+      $this
+        $PATH ?location ;
+      .
+      FILTER NOT EXISTS {
+        BIND(REPLACE(?location, "&load", "") AS ?identifier)
+        $this dcterms:identifier ?identifier .
+      }
+    }
+    ''' ;
+  ] ;
   .
 
 ucns:_ErcWhoContributorProperty
@@ -828,6 +852,16 @@ ucns:_Sha512RDFValueProperty
   sh:minLength "128"^^xsd:integer ;
   sh:name "Rdf Value Sha512" ;
   sh:path rdf:value ;
+  .
+
+ucns:_UChicagoAgentProperty
+  rdfs:comment "see also the bf:agent discussion" ;
+  sh:datatype xsd:string ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:message "Every Contribution must have one and only one uchicago:agent, which is a string representation of the agent" ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:name "UChicago Agent" ;
+  sh:path uchicago:agent ;
   .
 
 ucns:_UChicagoCollectionProperty
