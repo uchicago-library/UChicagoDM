@@ -121,6 +121,8 @@ WHERE {
       sh:prefix,
       sh:prefixes,
       sh:property,
+      sh:qualifiedMinCount,
+      sh:qualifiedValueShape,
       sh:select,
       sh:severity,
       sh:sparql,
@@ -222,7 +224,7 @@ WHERE {
     #?item sh:class ?undefinedTerm .
     ?item ?classRef ?undefinedTerm .
     VALUES ?classRef {
-      sh:class 
+      sh:class
       dcam:domainIncludes
       dcam:rangeIncludes
       rdfs:range
