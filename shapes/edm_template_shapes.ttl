@@ -865,17 +865,14 @@ ucns:_UChicagoAgentProperty
   .
 
 ucns:_UChicagoCollectionProperty
+  rdfs:comment "Every item needs to be part of the node collection, and at least one more" ;
   sh:message "Each aggregation belongs to at least one collection, sometimes it can be included in more than one collection." ;
-  sh:minCount "1"^^xsd:integer ;
+  sh:minCount "2"^^xsd:integer ;
   sh:name "Collection" ;
-  sh:or (
-    [
-      sh:datatype xsd:string ;
-    ]
-    [
-      sh:nodeKind sh:IRI ;
-    ]
-  ) ;
   sh:path uchicago:inCollection ;
+  sh:qualifiedMinCount "1"^^xsd:integer ;
+  sh:qualifiedValueShape [
+    sh:hasValue uchicago:uchicagonode ;
+  ] ;
   .
 
