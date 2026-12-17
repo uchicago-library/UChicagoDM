@@ -16,7 +16,7 @@
 @prefix rel: <http://id.loc.gov/vocabulary/relators/> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
-@prefix uchicago: <http://lib.uchicago.edu/> .
+@prefix uchicago: <https://lib.uchicago.edu/> .
 @prefix ucns: <http://lib.uchicago.edu/shapes/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 

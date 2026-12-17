@@ -18,7 +18,7 @@
 @prefix rel: <http://id.loc.gov/vocabulary/relators/> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
-@prefix uchicago: <http://lib.uchicago.edu/> .
+@prefix uchicago: <https://lib.uchicago.edu/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <http://glottolog.org/resource/languoid/id/daza1244>
@@ -32,20 +32,20 @@ exd:_FirstLanguageTest
     uchicago:Note ,
     ninox:InferenceTest
     ;
-  uchicago:languageRole uchicago:_LanguageRole_Subject ;
   dcterms:language <http://glottolog.org/resource/languoid/id/daza1244> ;
+  uchicago:languageRole uchicago:_LanguageRole_Subject ;
   ninox:expectedClass
-    uchicago:LanguageFunction ,
-    uchicago:Note ,
     rdfs:Resource ,
     owl:Thing ,
+    uchicago:LanguageFunction ,
+    uchicago:Note ,
     ninox:InferenceTest
     ;
   .
 
 exd:_FirstProvidedCHO
   a edm:ProvidedCHO ;
-  uchicago:language exd:_FirstLanguageTest ;
   dcterms:title "An Example CHO." ;
+  uchicago:language exd:_FirstLanguageTest ;
   .
 

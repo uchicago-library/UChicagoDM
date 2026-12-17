@@ -21,7 +21,7 @@
 @prefix rel: <http://id.loc.gov/vocabulary/relators/> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
-@prefix uchicago: <http://lib.uchicago.edu/> .
+@prefix uchicago: <https://lib.uchicago.edu/> .
 @prefix ucns: <http://lib.uchicago.edu/shapes/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
@@ -34,6 +34,10 @@
     [
       sh:namespace "http://purl.org/dc/terms/" ;
       sh:prefix "dcterms" ;
+    ] ,
+    [
+      sh:namespace "http://www.europeana.eu/schemas/edm/" ;
+      sh:prefix "edm" ;
     ] ,
     [
       sh:namespace "http://www.w3.org/2000/01/rdf-schema#" ;
@@ -136,6 +140,7 @@ ucns:ProvidedCHOShape
     ucns:_BfContributionProperty ,
     ucns:_DcContributorProperty ,
     ucns:_DcLanguageProperty ,
+    ucns:_DcRightsProperty ,
     ucns:_DcTypeProperty ,
     ucns:_DctermsDateProperty ,
     ucns:_DctermsHasFormatProperty ,
@@ -298,7 +303,7 @@ ucns:_CryptographicHashFunctionTypeProperty
   .
 
 ucns:_DataProviderProperty
-  sh:datatype xsd:string ;
+  sh:class edm:Agent ;
   sh:maxCount "1"^^xsd:integer ;
   sh:message "The data provider needs to be one thing." ;
   sh:minCount "1"^^xsd:integer ;
@@ -344,6 +349,32 @@ ucns:_DcLanguageProperty
   sh:name "Language" ;
   sh:path dc:language ;
   sh:pattern "^[a-z]{3}" ;
+  .
+
+ucns:_DcRightsProperty
+  rdfs:comment "The dc " ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:message "" ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:path dc:rights ;
+  sh:sparql [
+    a sh:SPARQLConstraint ;
+    sh:message "The value of dc:rights should match the aggregation string" ;
+    sh:prefixes <http://lib.uchicago.edu/shapes/> ;
+    sh:select """
+      SELECT $this ?edmRights
+      WHERE {
+        ?aggregation
+          edm:rights ?edmRights ;
+          edm:aggregatedCHO $this ;
+        .
+        $this
+          dc:rights ?dcRights ;
+        .
+        FILTER(STR(?edmRights) != ?dcRights)
+      }
+    """ ;
+  ] ;
   .
 
 ucns:_DcSubjectProperty
@@ -817,7 +848,7 @@ ucns:_PremisSizeProperty
   .
 
 ucns:_ProviderProperty
-  sh:datatype xsd:string ;
+  sh:class edm:Agent ;
   sh:maxCount "1"^^xsd:integer ;
   sh:message "The provider property is a string matching the provider, this is optional." ;
   sh:minCount "1"^^xsd:integer ;
